@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { ready } from './render'
+import { cars } from '../src/cars'
 
 test('scrolling opens the selected car’s story and returns to the same gear', async ({ page }) => {
   await page.goto('/')
@@ -17,7 +18,7 @@ test('scrolling opens the selected car’s story and returns to the same gear', 
 
 test('the three camera stops work in reduced motion and connect to the garage', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/')
+  await page.goto('/?car=chiron')
   await ready(page)
   await page.getByRole('button', { name: /Explore/ }).click()
   await expect(page.getByRole('heading', { name: /Built for corners/i })).toBeVisible()
@@ -44,7 +45,7 @@ test('each car has its own rear view, including on a phone', async ({ page }) =>
   await ready(page)
   const views = new Set<string>()
   const canvas = await page.locator('#stage canvas.viewport').elementHandle()
-  for (let gear = 1; gear <= 6; gear++) {
+  for (let gear = 1; gear <= cars.length; gear++) {
     await page.keyboard.press(String(gear))
     await expect(page.locator('main')).toHaveAttribute('aria-busy', 'false')
     const name = await page.locator('h1').innerText()
@@ -58,11 +59,11 @@ test('each car has its own rear view, including on a phone', async ({ page }) =>
     await page.keyboard.press('Escape')
     await expect(page.getByRole('button', { name: 'Previous car' })).toBeVisible()
   }
-  expect(views.size).toEqual(6)
+  expect(views.size).toEqual(cars.length)
 })
 
 test('one wheel notch opens the tour and the reverse notch returns to the showroom', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/?car=chiron')
   await ready(page)
   await page.mouse.wheel(0, 100)
   await expect(page.getByRole('heading', { name: /Built for corners/i })).toBeVisible()
@@ -73,7 +74,7 @@ test('one wheel notch opens the tour and the reverse notch returns to the showro
 
 test('the first tunnel stop keeps the car nose, roof and all text inside the frame', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/')
+  await page.goto('/?car=chiron')
   await ready(page)
   await page.getByRole('button', { name: /Explore/ }).click()
   for (const [width, height] of [[1440, 900], [1920, 1080], [768, 1024], [390, 844], [320, 568], [568, 320]]) {

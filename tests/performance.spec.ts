@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import type { Mesh } from 'three'
 import type { Vehicle } from '../src/vehicle'
+import { cars } from '../src/cars'
 import { keepFrames, ready } from './render'
 
 test('only the first model loads at rest and an intended selection is fetched once', async ({ page }) => {
@@ -15,12 +16,12 @@ test('only the first model loads at rest and an intended selection is fetched on
   await ready(page)
   await page.clock.fastForward(5500)
   await page.clock.runFor(250)
-  expect(requests).toEqual(['/models/chiron.glb'])
+  expect(requests).toEqual(['/models/lada.glb'])
 
   const amg = page.getByRole('button', { name: /4\. Mercedes-AMG/ })
   await amg.focus()
   await page.clock.fastForward(250)
-  await expect.poll(() => requests).toEqual(['/models/chiron.glb', '/models/amg.glb'])
+  await expect.poll(() => requests).toEqual(['/models/lada.glb', '/models/amg.glb'])
   await page.keyboard.press('Enter')
   await ready(page)
   await expect(page.locator('h1')).toHaveText('GT R')
@@ -43,20 +44,20 @@ test('data saver defers both car and garage hints until a selection', async ({ p
   await page.clock.fastForward(500)
   await page.getByRole('button', { name: 'Next car' }).focus()
   await page.clock.fastForward(500)
-  expect(requests).toEqual(['/models/chiron.glb'])
+  expect(requests).toEqual(['/models/lada.glb'])
   await page.keyboard.press('ArrowRight')
   await ready(page)
-  await expect(page.locator('h1')).toHaveText('SF90 Stradale')
-  expect(requests).toEqual(['/models/chiron.glb', '/models/sf90.glb'])
+  await expect(page.locator('h1')).toHaveText('Chiron Pur Sport')
+  expect(requests).toEqual(['/models/lada.glb', '/models/chiron.glb'])
 })
 
-test('all six cars keep every triangle within the original decoded buffer size', async ({ page, request }) => {
+test('all cars keep every triangle within the original decoded buffer size', async ({ page, request }) => {
   const script = page.waitForRequest(r => new URL(r.url()).pathname === '/src/vehicle.ts')
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   await ready(page)
   const url = (await script).url()
-  for (const id of ['chiron', 'sf90', 'gt3', 'amg', 'svj', '765lt']) {
+  for (const { id } of cars) {
     const buffer = await (await request.get('/models/' + id + '.glb')).body()
     const file = JSON.parse(buffer.toString('utf8', 20, 20 + buffer.readUInt32LE(12)))
     const source: Record<string, number> = {}
@@ -93,14 +94,14 @@ test('all six cars keep every triangle within the original decoded buffer size',
   }
 })
 
-test('changing garage focus draws only the moving car and preserves all six silhouettes', async ({ page }) => {
+test('changing garage focus draws only the moving car and preserves all silhouettes', async ({ page }) => {
   await keepFrames(page)
   await page.setViewportSize({ width: 1080, height: 680 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   await ready(page)
   await page.locator('.garage-toggle').click()
-  await expect(page.locator('.bay[aria-busy=false]')).toHaveCount(6)
+  await expect(page.locator('.bay[aria-busy=false]')).toHaveCount(cars.length)
   const result = await page.evaluate(async () => {
     const canvas = document.querySelector<HTMLCanvasElement>('.garage .viewport')!
     const gl = canvas.getContext('webgl2')!
@@ -137,7 +138,7 @@ test('changing garage focus draws only the moving car and preserves all six silh
   expect(result.triangles).toBeGreaterThan(300000)
   expect(result.triangles).toBeLessThan(500000)
   for (const ratio of result.after) expect(ratio).toBeGreaterThan(.1)
-  for (const index of [0, 1, 3, 5]) expect(result.after[index]).toBe(result.before[index])
+  for (const index of [0, 1, 3, 5, 6]) expect(result.after[index]).toBe(result.before[index])
   expect(result.after[4]).not.toBe(result.before[4])
 })
 
@@ -148,7 +149,7 @@ test('scrolling a short garage matches a fresh render at the same position', asy
   await page.goto('/')
   await ready(page)
   await page.locator('.garage-toggle').click()
-  await expect(page.locator('.bay[aria-busy=false]')).toHaveCount(6)
+  await expect(page.locator('.bay[aria-busy=false]')).toHaveCount(cars.length)
   const result = await page.evaluate(async () => {
     const garage = document.querySelector<HTMLDialogElement>('.garage')!
     const canvas = garage.querySelector<HTMLCanvasElement>('.viewport')!

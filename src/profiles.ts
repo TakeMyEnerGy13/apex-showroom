@@ -55,5 +55,13 @@ export const profiles: Record<string, Profile> = {
     caption: 'lighter than the 720S',
     detail: 'Forged wheels',
     engineering: 'Ten slim spokes connect each hub to the rim. Forged wheels and titanium wheel bolts help the suspension respond to changes in the road surface.'
+  },
+  lada: {
+    title: 'Rally roots',
+    overview: 'In Vilnius, the VFTS team turned the rear-wheel-drive 2105 into a Group B rally car. Twin Weber carburettors fed a 1.6-litre four that made 160 PS at 7,000 rpm.',
+    metric: '1,588',
+    caption: 'cc of displacement',
+    detail: 'Wide track',
+    engineering: 'On our GigaChat Racing concept, riveted flares cover the wider wheels. Look through the eight spokes to see the drilled discs and lime calipers.'
   }
 }

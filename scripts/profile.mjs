@@ -28,7 +28,7 @@ function instrument() {
       if (document.querySelector('main[aria-busy=false]')) mark('ready')
       if (document.querySelector('.scene.entering')) mark('switchStart')
       if (document.querySelector('.garage[open]')) mark('garageOpen')
-      if (document.querySelectorAll('.bay[aria-busy=false]').length === 6) mark('garageReady')
+      if (document.querySelector('.bay') && !document.querySelector('.bay:not([aria-busy=false])')) mark('garageReady')
     })
     observer.observe(document, { subtree: true, attributeFilter: ['aria-busy', 'open'], childList: true })
     window.addEventListener('keydown', () => mark('key'), { once: true })
@@ -143,7 +143,7 @@ try {
         await pause(5900)
       } else if (action === 'open') {
         await page.locator('.garage-toggle').click()
-        await page.waitForFunction(() => document.querySelectorAll('.bay[aria-busy=false]').length === 6)
+        await page.waitForFunction(() => document.querySelector('.bay') && !document.querySelector('.bay:not([aria-busy=false])'))
         await pause(1300)
       } else if (action === 'garage') {
         for (const pos of [3, 5, 1]) {

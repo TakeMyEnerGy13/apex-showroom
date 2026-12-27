@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="3072" height="2304" viewBox="0 0 3072 2304"><defs>
+<linearGradient id="tailwind" gradientUnits="userSpaceOnUse" x1="120" y1="80" x2="2630" y2="530">
+  <stop stop-color="#027bfe"/><stop offset=".28" stop-color="#00b6f9"/><stop offset=".54" stop-color="#02e6d3"/><stop offset=".81" stop-color="#8efc44"/><stop offset="1" stop-color="#daff11"/>
+</linearGradient>
+<linearGradient id="shift" gradientUnits="userSpaceOnUse" x1="900" x2="2410" y1="525" y2="0">
+  <stop stop-color="#2439dc"/><stop offset=".4" stop-color="#0463f8"/><stop offset=".82" stop-color="#04cee9"/><stop offset="1" stop-color="#42f8bb"/>
+</linearGradient>
+<linearGradient id="g" x1="80%" y1="0%" x2="24%" y2="100%">
+  <stop stop-color="#1391ff"/><stop offset=".32" stop-color="#06d4d7"/><stop offset=".63" stop-color="#41ec63"/><stop offset="1" stop-color="#f0ff16"/>
+</linearGradient>
+<linearGradient id="cool" x2="1" y2="1">
+ <stop stop-color="#ffffff"/><stop offset="1" stop-color="#8eecfd"/>
+</linearGradient>
+<pattern id="dash" width="17" height="10" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)">
+ <rect width="7" height="10" fill="#192b47"/>
+</pattern>
+<g id="orb" transform="translate(-600 -338)">
+ <path fill="url(#g)" fill-rule="evenodd" d="M620 197C553 207 527 251 536 293C545 336 590 359 650 360L701 360C720 360 736 364 738 373Q726 416 695 443C714 408 675 414 642 415C548 419 475 390 474 314C473 260 516 207 575 199Q600 195 620 197Z M694 232C636 225 629 272 664 279C690 286 710 280 723 267Q735 288 738 310C705 364 578 336 575 269C573 230 609 205 651 207Q674 212 694 232Z M462 336C481 424 556 447 620 452C657 454 660 459 660 467C576 503 468 445 462 336Z"/>
+</g>
+<path id="ring" d="M0 -187A187 187 0 1 1 0 187A187 187 0 1 1 0 -187"/>
+<g id="club">
+ <circle r="259" fill="#06132d" stroke="#baff25" stroke-width="5"/>
+<circle r="251" fill="none" stroke="#13d8c6" stroke-width="1.75"/>
+ <circle r="166" fill="#020914" stroke="#243958" stroke-width="1.8"/>
+ <g transform="rotate(-52)">
+ <text fill="#d2ffe3" font-family="Arial,Helvetica,sans-serif" font-size="61" font-weight="900" textLength="1164" lengthAdjust="spacingAndGlyphs"><textPath xlink:href="#ring">GIGACHAT • GIGACHAT • </textPath></text>
+ </g>
+ <use xlink:href="#orb"/>
+</g>
+<g id="flight">
+<path fill="#f3ffef" d="M4 28 20 1H30L14 28ZM20 28 36 1H42L26 28ZM32 28 48 1H52L36 28Z"/></g>
+<g id="side">
+ <rect x="0" y="0" width="3072" height="628" rx="0" fill="#06132d"/>
+ <path fill="url(#shift)" d="M0 0H3072V139L2297 184 1145 552 0 573Z"/>
+ <path fill="url(#tailwind)" d="M0 0H3072V78L2671 112 1928 166 766 456 0 433Z"/>
+ <path fill="#c9ff1a" d="M0 11H1570L621 217 0 380Z"/>
+ <path fill="#06132d" d="M0 0H1410L756 105 0 344Z"/>
+ <path fill="#0098fa" d="M0 108L640 73 0 204Z"/>
+ <path fill="url(#cool)" d="M0 298 873 96 772 152 0 412Z"/>
+ <path fill="#038af5" d="M0 363 777 140 511 365 0 523Z"/>
+ <path fill="#06132d" d="M0 452 857 182 716 333 2 555Z"/>
+ <path fill="#1deacb" d="M0 474 632 276 396 381 0 507Z"/>
+ <path fill="#f1fffd" d="M684 486 1202 202 2053 159 3072 65 3072 299 2465 405 2065 508 1229 528Z"/>
+ <path fill="#06132d" d="M771 444 1160 228 1981 179 3072 72 3072 599 957 542Z"/>
+ <path fill="#06132d" d="M1044 265 1215 160 1480 156 1366 200 1193 207Z"/>
+ <path fill="#c9ff1a" d="M602 464 896 289 1093 236 918 335Z"/>
+ <path fill="url(#shift)" d="M2180 180 3072 94V248L2392 205 2212 285 2337 191Z"/>
+ <path fill="#1deacb" d="M2280 188 3072 103V217L2642 163Z"/>
+ <path fill="#c9ff1a" d="M2550 159 3072 118V205L2867 170Z"/>
+ <path fill="url(#shift)" d="M0 588 1306 493 1943 446 2396 345 3072 292V628H0Z"/>
+ <path fill="url(#cool)" d="M1048 526 2061 437 2371 357 2231 451 1705 530Z"/>
+ <path fill="url(#tailwind)" d="M416 610 1700 529 2223 448 2422 355 3072 189V298L2424 453 2120 566 1250 615Z"/>
+ <path fill="#c9ff1a" d="M0 557 480 441 382 497 818 407 583 567 0 627Z"/>
+ <path fill="#06132d" d="M986 520 1634 482 1979 475 2251 460 2192 542 1101 564Z"/>
+ <path fill="url(#dash)" d="M960 526 1584 488 1040 550Z"/>
+ <path fill="#c9ff1a" d="M0 590 1037 562 2125 547 3072 404V628H0Z"/>
+ <path fill="#06132d" d="M0 589 1365 579 2266 565 3072 452V628H0Z"/>
+ <path fill="url(#tailwind)" d="M70 282 400 112 651 117 307 219 76 331Z"/>
+ <rect x="0" y="0" width="3072" height="67" rx="0" fill="#06132d"/>
+</g>
+</defs>
+<rect x="0" y="0" width="3072" height="2304" rx="0" fill="#06132d"/>
+<g transform="translate(0 0)">
+<use xlink:href="#side" transform="translate(0 0) scale(1)"/>
+<g transform="translate(1667 0) scale(1 1) translate(-1667 0)">
+<use xlink:href="#orb" transform="translate(1277 329) scale(0.628)"/>
+<text x="0" y="0" transform="translate(1386 388) skewX(-10)" textLength="775" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="172" fill="#f1fffd" letter-spacing="-8">GigaChat</text></g>
+<g transform="translate(356 0) scale(1 1) translate(-356 0)">
+<rect x="236" y="156" width="240" height="209" rx="11" fill="#06132d"/>
+<rect x="245" y="191" width="222" height="165" rx="4" fill="#f1fffd"/>
+<text x="0" y="0" transform="translate(253 183) skewX(0)" textLength="206" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="21" fill="#f1fffd" letter-spacing="3">GIGA  RACING</text>
+<g transform="translate(273 211) scale(1.12) skewX(-11)">
+<path fill-rule="evenodd" fill="#06132d" d="M27 0H63Q83 0 83 21V79Q83 100 62 100H27Q7 100 7 80V22Q7 0 27 0Z M38 21Q34 21 34 26V74Q34 79 38 79H52Q56 79 56 74V26Q56 21 52 21Z"/>
+<path fill="#06132d" d="M91 0H170V22L131 100H101L140 23H91Z"/></g>
+<text x="0" y="0" transform="translate(262 348) skewX(0)" textLength="188" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="13.2" fill="#06132d" letter-spacing="2">R A L L Y   ·   V F T S</text></g>
+<g transform="translate(1770 0) scale(1 1) translate(-1770 0)">
+<text x="0" y="0" transform="translate(1467 530) skewX(-9)" textLength="199" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="37" fill="#f1fffd" letter-spacing="-0.85">GigaCode</text>
+<text x="0" y="0" transform="translate(1698 527) skewX(-9)" textLength="188" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="30" fill="#f1fffd" letter-spacing="-0.8">Kandinsky</text>
+<text x="0" y="0" transform="translate(1918 524) skewX(-10)" textLength="153" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="33" fill="#c9ff1a" letter-spacing="-0.3">SBER AI</text></g>
+<g transform="translate(1758 0) scale(1 1) translate(-1758 0)">
+<text x="0" y="0" transform="translate(1587 448) skewX(-10)" textLength="336" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="21" fill="#1deacb" letter-spacing="5">NEURAL RACING TEAM</text></g>
+<g transform="translate(2026 0) scale(1 1) translate(-2026 0)">
+<text x="0" y="0" transform="translate(1917 213) skewX(-9)" textLength="218" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="23" fill="#c9ff1a" letter-spacing="2">GIGACHAT API</text></g>
+<g transform="translate(2349 0) scale(1 1) translate(-2349 0)">
+<rect x="2237" y="101" width="224" height="35" rx="4" fill="#06132d"/>
+<text x="0" y="0" transform="translate(2254 127) skewX(-10)" textLength="190" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="23" fill="#f1fffd" letter-spacing="0">S B E R   A I</text></g>
+<g transform="translate(2872 0) scale(1 1) translate(-2872 0)">
+<rect x="2820" y="220" width="104" height="88" rx="4" fill="#06132d"/>
+<text x="0" y="0" transform="translate(2826 248) skewX(-7)" textLength="89" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="23" fill="#f1fffd" letter-spacing="-0.45">GigaChat</text>
+<text x="0" y="0" transform="translate(2827 274) skewX(-8)" textLength="87" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="22" fill="#1deacb" letter-spacing="-0.4">GigaCode</text>
+<text x="0" y="0" transform="translate(2827 298) skewX(-9)" textLength="87" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="18" fill="#f1fffd" letter-spacing="0">S B E R</text></g>
+<g transform="translate(1190 0) scale(1 1) translate(-1190 0)">
+<text x="0" y="0" transform="translate(1093 157) skewX(-7)" textLength="192" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="30" fill="#06132d" letter-spacing="-0.8">GigaChain</text></g>
+<g transform="translate(2204 0) scale(1 1) translate(-2204 0)">
+<use xlink:href="#flight" transform="translate(2174 114) scale(0.55)"/>
+<use xlink:href="#flight" transform="translate(2202 114) scale(0.55)"/></g></g>
+<g transform="translate(0 628)">
+<use xlink:href="#side" transform="translate(0 0) scale(1)"/>
+<g transform="translate(1667 0) scale(-1 1) translate(-1667 0)">
+<use xlink:href="#orb" transform="translate(1277 329) scale(0.628)"/>
+<text x="0" y="0" transform="translate(1386 388) skewX(-10)" textLength="775" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="172" fill="#f1fffd" letter-spacing="-8">GigaChat</text></g>
+<g transform="translate(356 0) scale(-1 1) translate(-356 0)">
+<rect x="236" y="156" width="240" height="209" rx="11" fill="#06132d"/>
+<rect x="245" y="191" width="222" height="165" rx="4" fill="#f1fffd"/>
+<text x="0" y="0" transform="translate(253 183) skewX(0)" textLength="206" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="21" fill="#f1fffd" letter-spacing="3">GIGA  RACING</text>
+<g transform="translate(273 211) scale(1.12) skewX(-11)">
+<path fill-rule="evenodd" fill="#06132d" d="M27 0H63Q83 0 83 21V79Q83 100 62 100H27Q7 100 7 80V22Q7 0 27 0Z M38 21Q34 21 34 26V74Q34 79 38 79H52Q56 79 56 74V26Q56 21 52 21Z"/>
+<path fill="#06132d" d="M91 0H170V22L131 100H101L140 23H91Z"/></g>
+<text x="0" y="0" transform="translate(262 348) skewX(0)" textLength="188" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="13.2" fill="#06132d" letter-spacing="2">R A L L Y   ·   V F T S</text></g>
+<g transform="translate(1770 0) scale(-1 1) translate(-1770 0)">
+<text x="0" y="0" transform="translate(1467 530) skewX(-9)" textLength="199" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="37" fill="#f1fffd" letter-spacing="-0.85">GigaCode</text>
+<text x="0" y="0" transform="translate(1698 527) skewX(-9)" textLength="188" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="30" fill="#f1fffd" letter-spacing="-0.8">Kandinsky</text>
+<text x="0" y="0" transform="translate(1918 524) skewX(-10)" textLength="153" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="33" fill="#c9ff1a" letter-spacing="-0.3">SBER AI</text></g>
+<g transform="translate(1758 0) scale(-1 1) translate(-1758 0)">
+<text x="0" y="0" transform="translate(1587 448) skewX(-10)" textLength="336" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="21" fill="#1deacb" letter-spacing="5">NEURAL RACING TEAM</text></g>
+<g transform="translate(2026 0) scale(-1 1) translate(-2026 0)">
+<text x="0" y="0" transform="translate(1917 213) skewX(-9)" textLength="218" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="23" fill="#c9ff1a" letter-spacing="2">GIGACHAT API</text></g>
+<g transform="translate(2349 0) scale(-1 1) translate(-2349 0)">
+<rect x="2237" y="101" width="224" height="35" rx="4" fill="#06132d"/>
+<text x="0" y="0" transform="translate(2254 127) skewX(-10)" textLength="190" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="23" fill="#f1fffd" letter-spacing="0">S B E R   A I</text></g>
+<g transform="translate(2872 0) scale(-1 1) translate(-2872 0)">
+<rect x="2820" y="220" width="104" height="88" rx="4" fill="#06132d"/>
+<text x="0" y="0" transform="translate(2826 248) skewX(-7)" textLength="89" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="23" fill="#f1fffd" letter-spacing="-0.45">GigaChat</text>
+<text x="0" y="0" transform="translate(2827 274) skewX(-8)" textLength="87" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="22" fill="#1deacb" letter-spacing="-0.4">GigaCode</text>
+<text x="0" y="0" transform="translate(2827 298) skewX(-9)" textLength="87" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="18" fill="#f1fffd" letter-spacing="0">S B E R</text></g>
+<g transform="translate(1190 0) scale(-1 1) translate(-1190 0)">
+<text x="0" y="0" transform="translate(1093 157) skewX(-7)" textLength="192" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="30" fill="#06132d" letter-spacing="-0.8">GigaChain</text></g>
+<g transform="translate(2204 0) scale(-1 1) translate(-2204 0)">
+<use xlink:href="#flight" transform="translate(2174 114) scale(0.55)"/>
+<use xlink:href="#flight" transform="translate(2202 114) scale(0.55)"/></g></g>
+<g transform="translate(650 1280)">
+<rect x="-649" y="-21" width="1244" height="817" rx="0" fill="#06132d"/>
+<path fill="url(#g)" d="M-646 0H-201L-344 443 -447 810H-646Z M602 0H201L344 443 447 810H602Z"/>
+<path fill="#0098fa" d="M-641 0H-461L-517 156 -394 86 -555 814H-641Z M602 0H461L517 156 394 86 555 814H602Z"/>
+<path fill="#c9ff1a" d="M-498 0H-348L-523 483Z M498 0H348L523 483Z"/>
+<path fill="#06132d" d="M-600 160 -536 248 -465 800H-614Z M600 160 536 248 465 800H605Z"/>
+<path fill="#f1fffd" d="M-275 0H-244L-401 785H-443Z M275 0H244L401 785H443Z"/>
+<path fill="#1deacb" d="M-614 171 -591 283 -386 771 -353 771 -462 420Z M614 171 591 283 386 771 353 771 462 420Z"/>
+<path fill="#06132d" d="M-455 0H-397L-547 799H-619Z M455 0H397L547 799H619Z"/>
+<use xlink:href="#club" transform="translate(0 425) scale(1.08)"/>
+<text x="0" y="0" transform="translate(-272 777) skewX(-10)" textLength="533" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="39" fill="#f1fffd" letter-spacing="7">GIGA RACING</text>
+<text x="0" y="0" transform="translate(-95 116) skewX(-9)" textLength="190" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="22" fill="#1deacb" letter-spacing="2">0 7   /   V F T S</text>
+</g>
+<g transform="translate(1718 1286)">
+<rect x="-468" y="-25" width="934" height="1041" rx="0" fill="#06132d"/>
+<path fill="url(#g)" d="M-400 0H-238L-289 766 -273 1030H-465Z M400 0H238L289 766 273 1030H465Z"/>
+<path fill="#0098fa" d="M-449 0H-401L-307 1020H-430Z M449 0H401L307 1020H430Z"/>
+<path fill="#f1fffd" d="M-293 0H-279L-252 1008H-269Z M293 0H279L252 1008H269Z"/>
+<rect x="-242" y="223" width="484" height="464" rx="22" fill="#f1fffd"/>
+<rect x="-229" y="235" width="458" height="90" rx="12" fill="#06132d"/>
+<text x="0" y="0" transform="translate(-199 300) skewX(-8)" textLength="394" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="67" fill="#f1fffd" letter-spacing="-3">GigaChat</text>
+<g transform="translate(-154 367) scale(2.1) skewX(-11)">
+<path fill-rule="evenodd" fill="#06132d" d="M27 0H63Q83 0 83 21V79Q83 100 62 100H27Q7 100 7 80V22Q7 0 27 0Z M38 21Q34 21 34 26V74Q34 79 38 79H52Q56 79 56 74V26Q56 21 52 21Z"/>
+<path fill="#06132d" d="M91 0H170V22L131 100H101L140 23H91Z"/></g>
+<text x="0" y="0" transform="translate(-179 643) skewX(-8)" textLength="358" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="28" fill="#06132d" letter-spacing="4">V F T S    R A C I N G</text>
+<text x="0" y="0" transform="translate(-165 790) skewX(-8)" textLength="330" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="30" fill="#1deacb" letter-spacing="2">S B E R   A I</text>
+</g>
+<g transform="translate(2625 1286)">
+<rect x="-430" y="-29" width="876" height="529" rx="0" fill="#06132d"/>
+<path fill="url(#g)" d="M-423 0H-250L-306 508H-427Z M423 0H250L306 508H427Z"/>
+<text x="0" y="0" transform="translate(-206 240) skewX(-9)" textLength="445" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="84" fill="#f1fffd" letter-spacing="-4">GigaChat</text>
+<text x="0" y="0" transform="translate(-153 298) skewX(-9)" textLength="310" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="23" fill="#c9ff1a" letter-spacing="6">RACING TEAM</text>
+</g>
+<g transform="translate(36 2100)">
+<rect x="-32" y="-7" width="1208" height="190" rx="0" fill="#040a13"/>
+<rect x="-20" y="156" width="1176" height="8" rx="0" fill="#c9ff1a"/>
+<use xlink:href="#orb" transform="translate(248 78) scale(0.37)"/>
+<text x="0" y="0" transform="translate(329 109) skewX(-8)" textLength="492" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="108" fill="#f1fffd" letter-spacing="-6">GigaChat</text>
+<text x="0" y="0" transform="translate(854 103) skewX(-9)" textLength="222" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="49" fill="#c9ff1a" letter-spacing="1">RACING</text>
+<g transform="translate(45 40) scale(0.74) skewX(-11)">
+<path fill-rule="evenodd" fill="#c9ff1a" d="M27 0H63Q83 0 83 21V79Q83 100 62 100H27Q7 100 7 80V22Q7 0 27 0Z M38 21Q34 21 34 26V74Q34 79 38 79H52Q56 79 56 74V26Q56 21 52 21Z"/>
+<path fill="#c9ff1a" d="M91 0H170V22L131 100H101L140 23H91Z"/></g>
+</g>
+<g transform="translate(2200 1808)">
+<rect x="0" y="0" width="840" height="206" rx="13" fill="#03060a"/>
+<rect x="9" y="8" width="821" height="189" rx="12" fill="#495969"/>
+<rect x="13" y="12" width="813" height="181" rx="9" fill="#09131f"/>
+<use xlink:href="#orb" transform="translate(131 98) scale(0.456)"/>
+<text x="0" y="0" transform="translate(222 141) skewX(-6)" textLength="565" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="132" fill="#f1fffd" letter-spacing="-6">GigaChat</text>
+</g>
+<g transform="translate(2200 2047)">
+<rect x="0" y="0" width="492" height="230" rx="0" fill="#040b19"/>
+<g transform="translate(57 30) scale(1.18) skewX(-11)">
+<path fill-rule="evenodd" fill="#c9ff1a" d="M27 0H63Q83 0 83 21V79Q83 100 62 100H27Q7 100 7 80V22Q7 0 27 0Z M38 21Q34 21 34 26V74Q34 79 38 79H52Q56 79 56 74V26Q56 21 52 21Z"/>
+<path fill="#c9ff1a" d="M91 0H170V22L131 100H101L140 23H91Z"/></g>
+<text x="0" y="0" transform="translate(281 82) skewX(-9)" textLength="174" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="39" fill="#f1fffd" letter-spacing="6">VFTS</text>
+<text x="0" y="0" transform="translate(280 139) skewX(-9)" textLength="177" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="29" fill="#1deacb" letter-spacing="4">RACING</text>
+<rect x="37" y="174" width="64" height="10" rx="0" fill="#f1fffd"/>
+<rect x="37" y="184" width="64" height="10" rx="0" fill="#1662ff"/>
+<rect x="37" y="194" width="64" height="10" rx="0" fill="#f53029"/>
+<text x="0" y="0" transform="translate(123 202) skewX(-6)" textLength="325" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="32" fill="#f1fffd" letter-spacing="1">GigaChat AI</text>
+</g>
+<g transform="translate(2750 2072)">
+<use xlink:href="#club" transform="translate(140 106) scale(0.402)"/>
+</g></svg>

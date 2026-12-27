@@ -13,7 +13,7 @@ async function waitForFrames(page: Page, selector: string) {
 async function pauseShowroom(page: Page) {
   await keepFrames(page)
   await page.clock.install()
-  await page.goto('/')
+  await page.goto('/?car=chiron')
   await ready(page)
   const now = await page.evaluate(() => Date.now())
   await page.clock.pauseAt(new Date(now + 1600))
@@ -85,7 +85,7 @@ test('body panels clear the tread at rest and under acceleration in both directi
   const collisions = await page.evaluate(async url => {
     const { loadVehicle } = await import(url)
     const issues: string[] = []
-    for (const id of ['chiron', 'sf90', 'gt3', 'amg', 'svj', '765lt']) {
+    for (const id of ['chiron', 'sf90', 'gt3', 'amg', 'svj', '765lt', 'lada']) {
       const car: Vehicle = await loadVehicle({ id })
       const panels: Mesh[] = []
       car.root.getObjectByName('Chassis')!.traverse(object => {
@@ -216,7 +216,7 @@ test('the mobile exit clears the full car before the new sign rises', async ({ p
 
 test('dragging a gear into place does not send the knob back to the original slot', async ({ page }) => {
   await page.goto('/')
-  const from = (await page.getByRole('button', { name: /1\. Bugatti/ }).boundingBox())!
+  const from = (await page.getByRole('button', { name: /7\. Lada/ }).boundingBox())!
   const to = (await page.getByRole('button', { name: /6\. McLaren/ }).boundingBox())!
   await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2)
   await page.mouse.down()

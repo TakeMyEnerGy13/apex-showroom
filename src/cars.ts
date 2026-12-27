@@ -58,5 +58,12 @@ export const cars: Car[] = [
     power: '765', acceleration: '2.8', speed: '330', torque: '800',
     room: 'velvet', horizon: 696, light: false, accent: '#ffae98',
     metal: ['#fff8e9', '#dbccca', '#a2999d', '#584950', '#312328', '#f1dedb']
+  },
+  {
+    id: 'lada', maker: 'Lada', badge: 'lada', name: '2105 VFTS',
+    sign: 'ЖИГУЛИ', engine: '1.6 L I4 · GigaChat Racing',
+    power: '160', acceleration: '8.4', speed: '192', torque: '165',
+    room: 'box07', horizon: 682, light: false, accent: '#c4ff24',
+    metal: ['#d6fff1', '#52f6d2', '#00ceb1', '#026e6c', '#042938', '#bfff32']
   }
 ]

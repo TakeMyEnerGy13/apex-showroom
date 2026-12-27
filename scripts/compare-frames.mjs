@@ -34,7 +34,7 @@ const key = value => async page => {
 
 async function openGarage(page) {
   await page.locator('.garage-toggle').click()
-  await page.locator('.bay[aria-busy=false]').nth(5).waitFor()
+  await page.locator('.bay[aria-busy=false]').nth(await page.locator('.gate button').count() - 1).waitFor()
 }
 
 async function hash(page) {

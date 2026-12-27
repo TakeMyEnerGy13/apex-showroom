@@ -14,6 +14,7 @@ export function artwork(car: Car) {
 export function createScene(car: Car) {
   const assets = artwork(car)
   const studio = new Image()
+  studio.fetchPriority = 'high'
   studio.src = assets.room
   const ready = Promise.all([loadVehicle(car), studio.decode()]).then(([vehicle]) => vehicle, () => null)
   const scene = document.createElement('div')

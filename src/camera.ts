@@ -49,7 +49,7 @@ export function createCamera() {
     const wide = stacked ? Math.max(4.52, 6.5 * aspect) : Math.max(7.85, 4.08 * aspect)
     const zoom = stacked ? Math.max(1.47, 2.45 * aspect) : Math.max(height <= 600 ? 2.91 : 2.62, 1.32 * aspect)
     const rearWidth = stacked ? Math.max(3.67, 4.26 * aspect) : Math.max(5.43, 2.85 * aspect)
-    const length = vehicle.car.id === 'svj' ? 1.044 : 1
+    const length = vehicle.car.id === 'svj' ? 1.044 : vehicle.car.id === 'lada' && !portrait ? .944 : 1
     const margin = portrait ? .088 * ease(Math.abs(yaw * manual), 0, 20) : 0
     const home = span * length * (1 - .124 * Math.cos(angle) ** 6 + Math.max(0, lift) * .01 + margin)
     const field = mix(mix(mix(home, wide, enter), zoom, detail), rearWidth, rear) - .55 * sweep + 1.05 * side

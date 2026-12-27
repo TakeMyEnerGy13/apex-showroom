@@ -12,10 +12,13 @@ const main = document.querySelector('main')!
 const stage = document.querySelector<HTMLElement>('#stage')!
 const canvas = stage.querySelector<HTMLCanvasElement>('.viewport')!
 const context = canvas.getContext('webgl2', { alpha: true, antialias: true })
+const requested = new URLSearchParams(location.search).get('car')
+let current = cars.findIndex(car => car.id === requested)
+if (current === -1) current = cars.findIndex(car => car.id === 'lada')
 let active: Scene
-if (context) active = createScene(cars[0])
+if (context) active = createScene(cars[current])
 const studio = context && createStudio(canvas, context)
-const gate = createGate(select)
+const gate = createGate(select, current)
 const identity = document.querySelector<HTMLElement>('.identity')!
 const specs = document.querySelector<HTMLElement>('.specs')!
 const failure = document.querySelector<HTMLElement>('.failure')!
@@ -24,8 +27,7 @@ const rightControls = document.querySelectorAll<HTMLElement>('nav, .arrows butto
 const wrap = (index: number) => (index + cars.length) % cars.length
 const connection = (navigator as Navigator & { connection?: { saveData: boolean } }).connection
 
-let current = 0
-let target = 0
+let target = current
 let direction = 1
 let shifting = true
 let vehicle: Vehicle | null = null
@@ -262,7 +264,7 @@ window.addEventListener('keydown', event => {
     event.preventDefault()
     step(event.key === 'ArrowRight' ? 1 : -1)
   }
-  if (/^[1-6]$/.test(event.key)) select(Number(event.key) - 1)
+  if (/^[1-9]$/.test(event.key) && Number(event.key) <= cars.length) select(Number(event.key) - 1)
 })
 
 async function start() {
@@ -274,7 +276,7 @@ async function start() {
     main.setAttribute('aria-busy', 'false')
     return
   }
-  readout(0)
+  readout(current)
   stage.append(active.scene)
   active.lift(0, 1)
   active.emblem(0)
@@ -283,7 +285,7 @@ async function start() {
     await studio.prepare(vehicle)
     arrive(active, vehicle)
   } else {
-    failed(0)
+    failed(current)
   }
   shifting = false
   if (target !== current) return shift(target, direction)

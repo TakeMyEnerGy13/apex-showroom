@@ -1,8 +1,11 @@
 import { test, expect } from '@playwright/test'
 import { keepFrames, ready, silhouette } from './render'
+import { cars } from '../src/cars'
+import type { Vehicle } from '../src/vehicle'
+import type { Mesh } from 'three'
 
-test('all six GLBs contain a separate body and four independently positioned rolling assemblies', async ({ request }) => {
-  for (const id of ['chiron', 'sf90', 'gt3', 'amg', 'svj', '765lt']) {
+test('all GLBs contain a separate body and four independently positioned rolling assemblies', async ({ request }) => {
+  for (const { id } of cars) {
     const result = await request.get('/models/' + id + '.glb')
     expect(result.ok(), id).toBe(true)
     const buffer = await result.body()
@@ -26,12 +29,44 @@ test('all six GLBs contain a separate body and four independently positioned rol
   }
 })
 
-test('a low side angle keeps all six cars inside a portrait screen', async ({ page }) => {
+test('opening the Lada alone renders the GigaChat wrap with intact UVs in box 07', async ({ page }) => {
+  const files: string[] = []
+  page.on('request', request => {
+    const path = new URL(request.url()).pathname
+    if (/^\/(models|studios)\//.test(path)) files.push(path)
+  })
+  const script = page.waitForRequest(request => new URL(request.url()).pathname === '/src/vehicle.ts')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await ready(page)
+  await expect(page.getByRole('button', { name: /7\. Lada 2105 VFTS/, pressed: true })).toHaveClass(/engaged/)
+  await expect(page.locator('.scene[data-car=lada] .sign canvas')).toHaveCount(6)
+  expect(files.sort()).toEqual(['/models/lada.glb', '/studios/box07.webp'])
+  const wrap = await page.evaluate(async url => {
+    const { loadVehicle } = await import(url)
+    const car: Vehicle = await loadVehicle({ id: 'lada' })
+    const paint = car.materials.get('Paint')!
+    const image = paint.map?.image
+    if (!(image instanceof ImageBitmap || image instanceof HTMLImageElement)) throw new Error('Missing GigaChat texture')
+    const panels = car.root.getObjectByProperty('material', paint) as Mesh
+    const { position, uv, color } = panels.geometry.attributes
+    return {
+      pixels: [image.width, image.height],
+      textured: uv.count === position.count && uv.array.byteLength > 0,
+      shaded: color.count === position.count && color.array.byteLength > 0,
+      error: document.querySelector<HTMLCanvasElement>('#stage .viewport')!.getContext('webgl2')!.getError()
+    }
+  }, (await script).url())
+  expect(wrap).toEqual({ pixels: [3072, 2304], textured: true, shaded: true, error: 0 })
+})
+
+test('a low side angle keeps each car inside a portrait screen', async ({ page }) => {
   await keepFrames(page)
   await page.setViewportSize({ width: 390, height: 844 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
-  for (const gear of ['1', '2', '3', '4', '5', '6']) {
+  for (const index of cars.keys()) {
+    const gear = String(index + 1)
     await page.keyboard.press(gear)
     await ready(page)
     await page.mouse.move(195, 427)
@@ -49,7 +84,7 @@ test('a low side angle keeps all six cars inside a portrait screen', async ({ pa
 
 test('dragging on the WebGL car gives a new view of the same model', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/')
+  await page.goto('/?car=chiron')
   const canvas = page.locator('#stage canvas[role="img"]')
   await expect(canvas).toBeVisible()
   expect(await canvas.evaluate((el: HTMLCanvasElement) => !!el.getContext('webgl2'))).toBe(true)

@@ -47,19 +47,21 @@
 .credits:is(:hover, :focus-visible) { color: white; text-decoration: underline; text-underline-offset: .28em }
 .bays {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(8, 1fr);
   grid-template-rows: repeat(2, 1fr);
   height: calc(100dvh - clamp(66px, 12dvh, 136px));
   min-height: 490px;
   padding-bottom: env(safe-area-inset-bottom);
 }
 .bay {
+  grid-column: span 2;
   position: relative;
   overflow: clip;
   isolation: isolate;
   container-type: size;
   background: #070808;
 }
+.bay:nth-child(5) { grid-column: 2 / span 2 }
 .bay:focus-visible { outline-offset: -3px }
 .hangar, .hangar::before, .hangar::after {
   position: absolute;
@@ -139,7 +141,9 @@
 .bay:is(:hover, :focus-visible, [aria-current="true"]) .hangar { opacity: 1 }
 .bay:is(:hover, :focus-visible, [aria-current="true"]) .hangar::before { opacity: .22 }
 @media (max-aspect-ratio: 11/10) {
-  .bays { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr); min-height: 540px }
+  .bays { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); min-height: 552px }
+  .bay:nth-child(5) { grid-column: span 2 }
+  .bay:last-child { grid-column: 2 / span 2 }
   .bay strong { font-size: min(7.7cqw, 6.8cqh) }
   .bay-label { top: 68%; gap: .2em }
   .parked { width: min(96cqw, 98cqh); bottom: 35% }
