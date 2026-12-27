@@ -97,6 +97,17 @@
   background: radial-gradient(ellipse, black 42%, transparent 71%);
   transform: rotate(2deg);
 }
+.bay[aria-busy="true"] .parked::after {
+  content: "Loading 3D";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #ddd;
+  font-size: clamp(10px, 2.8cqh, 13px);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
 .bay-label {
   position: absolute;
   inset: 72% 0 0;
@@ -154,6 +165,7 @@
   @starting-style { .garage[open] { opacity: 0 } }
   .garage[open] .bay { animation: park .62s cubic-bezier(.15, .76, .2, 1) calc(.06s * var(--order)) both }
   .garage[open] .viewport { animation: park .46s ease-out both }
+  .bay[aria-busy="true"] .parked::after { animation: park .55s .32s ease-in-out infinite alternate both }
   .hangar, .hangar::before, .garage-bar svg { transition: .45s cubic-bezier(.16, .86, .32, 1) }
   .garage-bar button:hover svg { transform: rotate(90deg) }
   @keyframes park {

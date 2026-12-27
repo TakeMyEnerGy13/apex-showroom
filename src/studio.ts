@@ -17,6 +17,7 @@ export function createStudio(canvas: HTMLCanvasElement, context: WebGL2Rendering
   renderer.toneMapping = ACESFilmicToneMapping
   renderer.toneMappingExposure = .93
   const world = new Scene()
+  world.matrixWorldAutoUpdate = false
   const camera = createCamera()
   const tunnel = createTunnel()
   const floor = createFloor(renderer, world)
@@ -24,7 +25,6 @@ export function createStudio(canvas: HTMLCanvasElement, context: WebGL2Rendering
   const parking = createParking(renderer, world.environment!, prepare)
   world.add(tunnel.scene)
   const stagePrograms = renderer.compileAsync(world, camera.view)
-  let firstFrame = true
   let active: Vehicle | undefined
   let travel = 0
   let chapter = 0
@@ -35,8 +35,7 @@ export function createStudio(canvas: HTMLCanvasElement, context: WebGL2Rendering
   let brake = 0
 
   function draw(updateShadow = true) {
-    if (parking.open) return parking.invalidate()
-    if (!active) return
+    if (parking.open || !active) return
     const tunnelFade = smooth(range(chapter, .36, .86))
     const day = active.car.light ? 1 - tunnelFade : 0
     const reach = travel < 0 ? .82 * camera.span + 2.62 : .74 * camera.span + 1.98
@@ -44,24 +43,24 @@ export function createStudio(canvas: HTMLCanvasElement, context: WebGL2Rendering
     active.pose(distance, steer, pitch, steer * -.043, drive > 0)
     camera.compose(active, chapter, drive, travel)
     active.light(camera.view.position, flash, brake, tunnelFade)
-    tunnel.scene.visible = firstFrame || tunnelFade > 0
+    tunnel.scene.visible = tunnelFade > 0
     light.set(distance, travel, day, tunnelFade)
     tunnel.fade.value = tunnelFade
     renderer.shadowMap.needsUpdate = updateShadow
+    world.updateMatrixWorld()
     floor.reflect(camera.view, camera.focus, active, tunnelFade, day, brake)
     renderer.render(world, camera.view)
-    firstFrame = false
   }
 
   function resize() {
     const width = canvas.clientWidth
     const height = canvas.clientHeight
     const ratio = Math.min(Math.max(1.5, devicePixelRatio), 2, 3200 / Math.max(width, height))
-    renderer.setPixelRatio(ratio)
-    renderer.setSize(width, height, false)
+    renderer.setDrawingBufferSize(width, height, ratio)
     floor.resize(canvas.width, canvas.height)
     camera.resize(width, height)
-    draw()
+    if (parking.open) parking.resize()
+    else draw(travel !== 0)
   }
 
   function show(car: Vehicle) {
@@ -73,6 +72,8 @@ export function createStudio(canvas: HTMLCanvasElement, context: WebGL2Rendering
   }
 
   function move(car: Vehicle, offset: number, tilt = 0, steering = 0, pulse = 0) {
+    const changed = car !== active || offset !== travel || tilt !== pitch || steering !== steer || drive !== 0
+    if (!changed && pulse === flash && chapter === 0) return
     show(car)
     travel = offset
     pitch = tilt
@@ -80,7 +81,7 @@ export function createStudio(canvas: HTMLCanvasElement, context: WebGL2Rendering
     flash = pulse
     brake = clamp(tilt * 58)
     chapter = drive = 0
-    draw()
+    draw(changed)
   }
 
   function tour(car: Vehicle, position: number, acceleration = 0) {
@@ -103,6 +104,7 @@ export function createStudio(canvas: HTMLCanvasElement, context: WebGL2Rendering
     let ready = programs.get(car)
     if (!ready) {
       car.materials.forEach(light.bind)
+      floor.prepare(car.root)
       ready = Promise.all([stagePrograms, renderer.compileAsync(car.root, camera.view, world)])
       programs.set(car, ready)
     }
@@ -110,6 +112,7 @@ export function createStudio(canvas: HTMLCanvasElement, context: WebGL2Rendering
   }
 
   resize()
+  floor.prepare(tunnel.scene)
   window.addEventListener('resize', resize)
   function park(dialog: HTMLDialogElement, slots: HTMLButtonElement[]) {
     light.blend.value = 0

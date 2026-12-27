@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APEX — сравнение 3D-версий</title>
+<link rel="icon" href="after/mark.svg" type="image/svg+xml">
+<style>@font-face{font-family:Manrope;src:url('./after/fonts/manrope.woff2') format('woff2');font-weight:400 800;font-display:swap}
+:root{color-scheme:dark;--bg:#0e0f11;--ink:#fafafa;--dim:#a4a8ae;--line:#303237;--accent:#ff8a45;--gutter:clamp(20px,3.8vw,72px);font:500 15px/1.5 Manrope,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body,h1,h2,p,figure,dl,dd{margin:0}
+body{background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+a,button{font:inherit;color:inherit;text-decoration:none}
+button{border:none;background:none;cursor:pointer;padding:0}
+svg{display:block}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.wrap{max-width:1800px;margin:auto;padding-inline:var(--gutter)}
+.top,.brand,nav,a.action,.title,.controls,dt,dd,.info,summary,.foot{display:flex;align-items:center}
+.top{min-height:clamp(72px,6.45vw,108px);justify-content:space-between;border-bottom:1px solid var(--line);gap:14px}
+.brand{gap:20px}
+.brand svg{width:clamp(86px,7vw,124px)}
+.brand span{padding-left:20px;border-left:1px solid #474a50;font-size:14px;color:#c5c6c8}
+nav{gap:10px}
+.action{gap:14px;border:1px solid #43464a;padding:11px 18px;font-size:14px;font-weight:650;border-radius:7px;line-height:1.4}
+.action svg{width:14px;height:14px}
+.action.new{background:var(--accent);color:#171310;border-color:transparent;font-weight:750}
+.action:hover{border-color:var(--ink)}
+.action.new:hover{background:#ff9f63;border-color:transparent}
+main{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(312px,1fr);gap:clamp(28px,4vw,86px);padding-block:clamp(26px,3vw,54px)}
+.title{justify-content:space-between;gap:14px;margin-bottom:18px}
+h1,h2{font-size:clamp(23px,2.1vw,38px);font-weight:700;letter-spacing:-.043em;line-height:1.25}
+.controls{gap:8px;flex-shrink:0}
+.controls span{font-size:13px;font-weight:650;color:var(--dim);margin-right:8px}
+.controls button{width:32px;height:32px;border-radius:50%;border:1px solid #45474b;display:grid;place-items:center}
+.controls button:hover{border-color:var(--accent);color:var(--accent)}
+.controls svg{width:16px;height:16px}
+.controls button:first-of-type svg{transform:rotate(180deg)}
+.viewer{--cut:50%;position:relative;isolation:isolate;width:100%;aspect-ratio:8/5;background:#181a1d;border-radius:10px;overflow:hidden}
+.viewer img,.viewer input,.viewer .compare{position:absolute;inset:0;width:100%;height:100%;display:block}
+.viewer img{object-fit:contain}
+.viewer .compare{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.line{position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:#fff;translate:-1px 0;box-shadow:0 0 7px #0005}
+.line svg{position:absolute;width:37px;height:37px;top:14.5%;border-radius:50%;background:#fff;color:#161719;translate:calc(-50% + 1px) -50%;box-shadow:0 3px 12px #0003;padding:7px}
+.viewer input{margin:0;cursor:ew-resize;opacity:0;touch-action:pan-y}
+.viewer:has(:focus-visible){outline:2px solid var(--accent);outline-offset:4px}
+.cap{position:absolute;top:13%;font-size:11px;font-weight:700;background:#0b0c0ed4;color:#fff;letter-spacing:.045em;padding:4px 10px;border-radius:5px}
+.before{left:4%}.after{right:4%}
+.info{justify-content:space-between;color:var(--dim);font-size:13px;margin:12px 0 19px;gap:6px;flex-wrap:wrap}
+.picker{display:flex;align-items:center;gap:12px;position:relative}
+.picker select{position:absolute;inset:0;width:100%;height:100%;font-size:16px;cursor:pointer;opacity:0}
+.picker svg{width:24px;flex-shrink:0;color:var(--accent)}
+.picker:hover h1{color:var(--accent)}
+.picker:has(:focus-visible){outline:2px solid var(--accent);outline-offset:4px}
+#enlarge,.dialog-bar a{font-weight:650;color:var(--ink)}
+#enlarge:hover,.dialog-bar a:hover,.dialog-bar button:hover{color:var(--accent)}
+dialog{background:transparent;color:inherit;border:0;padding:5px;width:min(96vw,calc(160dvh - 128px));max-width:100%;max-height:100%;overflow:visible}
+dialog::backdrop{background:#070809}
+.dialog-bar{display:flex;align-items:center;gap:20px;margin-bottom:12px}
+.dialog-bar a{margin-left:auto;font-size:13px;white-space:nowrap}
+.dialog-bar button{display:grid;place-items:center;min-width:36px;height:36px;border-radius:50%;border:1px solid #494d51}
+.dialog-bar svg{width:19px}
+body:has(dialog[open]){overflow:hidden}
+details a,.foot a:hover{color:var(--accent)}
+.scenes{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(7px,1vw,18px)}
+.scenes button{min-width:0;color:var(--dim);text-align:left;font-size:clamp(11px,.94vw,16px);font-weight:600}
+.scenes img{display:block;width:100%;aspect-ratio:1.7;object-fit:cover;border-radius:5px;margin-bottom:7px;opacity:.63}
+.scenes button:is(:hover,[aria-pressed=true]) img{opacity:1}
+.scenes button[aria-pressed=true] img{outline:2px solid var(--accent);outline-offset:2px}
+.scenes button[aria-pressed=true]{color:var(--ink)}
+.stats{min-width:0}
+.rig{color:var(--dim);font-size:13px;margin-top:12px;line-height:1.6}
+dl{margin-top:clamp(21px,2vw,38px)}
+.measure{margin-bottom:clamp(18px,1.8vw,32px)}
+dt{justify-content:space-between;gap:12px;font-size:clamp(13px,1.08vw,18px);font-weight:600}
+dt b{color:var(--accent);font-weight:600;white-space:nowrap}
+dd{font-size:clamp(22px,1.93vw,36px);color:var(--dim);gap:12px;letter-spacing:-.035em;margin:3px 0 10px;line-height:1.4}
+dd strong{color:var(--ink);font-weight:700}
+dd .arr{font-size:18px;color:#85888e}
+dd small{font-size:.64em;letter-spacing:-.015em}
+.meter{height:4px;background:#3a3c40;border-radius:3px;overflow:hidden}
+.meter i{display:block;background:var(--accent);height:100%}
+.verified{border-top:1px solid var(--line);padding-top:18px;color:#b9bbc0;font-size:14px;line-height:1.6}
+.verified strong{display:block;color:var(--ink);font-size:16px;font-weight:700;margin-bottom:6px}
+.verified strong::before{content:'✓';color:var(--accent);margin-right:9px}
+details{border-block:1px solid var(--line);color:#c3c6cb}
+summary{cursor:pointer;list-style:none;padding-block:20px;justify-content:space-between;font-size:16px;font-weight:600;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-size:23px}
+details[open] summary::after{content:'−'}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:24px 6vw;padding-bottom:32px}
+.notes p{max-width:70ch;font-size:14px}
+.foot{justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--dim);padding:21px 0 36px;font-size:13px}
+#offline{margin-top:16px;color:#ece3d7}
+@media(min-width:1051px) and (max-height:820px){
+  .top{min-height:70px}main{padding-block:24px;grid-template-columns:minmax(0,1.96fr) minmax(315px,1fr)}
+  .title{margin-bottom:14px}.info{margin:10px 0 14px}.measure{margin-bottom:17px}
+  .scenes img{max-height:64px}.verified{padding-top:16px}
+}
+@media(max-width:1050px){
+  main{grid-template-columns:minmax(0,1fr);gap:36px}.brand span{display:none}
+  dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 4vw}
+  .measure{margin:0}.verified{margin-top:27px}
+}
+@media(max-width:660px){
+  :root{--gutter:16px}.top{min-height:67px}.brand svg{width:74px}.action{font-size:12px;padding:9px 10px;gap:6px}.action svg{width:12px;height:12px}nav{gap:6px}.wide{display:none}
+  .title{gap:8px;margin-bottom:14px}h1,h2{font-size:22px}h1{font-size:clamp(17px,5.2vw,22px)}
+  .picker{gap:6px}.picker svg{width:18px}.dialog-bar{font-size:13px;gap:12px}.dialog-bar a{font-size:11px}.controls{gap:5px}.controls span{font-size:11px;margin-right:2px}.controls button{width:28px;height:28px}
+  main{padding-block:22px;gap:30px}
+  .line svg{width:26px;height:26px;padding:5px;top:11.5%}.cap{font-size:10px;padding:2px 6px}
+  .scenes{gap:10px}.scenes button{font-size:0}.scenes img{border-radius:4px;margin:0;aspect-ratio:1.18}
+  .info,.rig{font-size:12px}.info{margin-top:9px}.verified{margin-top:24px}
+  dl{grid-template-columns:1fr;gap:18px}dt{font-size:14px}dd{font-size:22px;margin-bottom:7px}
+  .notes{grid-template-columns:1fr;gap:18px}summary{font-size:14px}.foot{font-size:12px}
+}
+@media(max-width:475px){.controls span{display:none}.info{font-size:11px}.picker{min-height:36px}}
+@media(max-width:365px){.brand svg{width:59px}.action{padding:9px}.action svg{display:none}h1{font-size:17px}#hint{max-width:180px}}
+@media(prefers-reduced-motion:no-preference){.scenes img,.action,.controls button{transition:opacity .2s,border-color .2s,background-color .2s}}</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 160 28" fill="currentColor" role="img" aria-label="APEX">
+            <path d="M0 27 19 1h9L10 27zm14 0L32 1l17 26H38l-6-10-7 10z"/>
+            <path d="M51 27V1h25c15 0 15 18 0 18H60v8zm9-15h14c5 0 5-5 0-5H60z" fill-rule="evenodd"/>
+            <path d="M91 1h30l-5 6H91zm0 10h25v6h-16v4h17l5 6H91zm30-10h12l8 8 8-8h11l-13 13 13 13h-12l-8-8-8 8h-11l13-13z"/>
+          </svg><span>Сравнение версий</span></div>
+  <nav aria-label="Интерактивные 3D-версии">
+    <a class="action" href="./before/" target="_blank" rel="noopener">Исходная<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <a class="action new" href="./after/" target="_blank" rel="noopener"><span>Открыть новую<span class="wide"> версию</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </nav>
+</header>
+<p id="offline" hidden>Снимки доступны без сети. Для запуска 3D-версий запустите в папке сравнения <code>python -m http.server 5188 --bind 127.0.0.1</code> и откройте <a href="http://127.0.0.1:5188/">локальную страницу</a>.</p>
+<main>
+<section aria-label="Сравнение кадров">
+  <div class="title">
+    <div class="picker">
+      <h1 aria-live="polite">Mercedes-AMG GT R</h1>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      <select aria-label="Выбрать автомобиль">
+        <option value="1">Bugatti Chiron Pur Sport</option>
+        <option value="2">Ferrari SF90 Stradale</option>
+        <option value="3">Porsche 911 GT3 RS</option>
+        <option value="4" selected>Mercedes-AMG GT R</option>
+        <option value="5">Lamborghini Aventador SVJ</option>
+        <option value="6">McLaren 765LT</option>
+      </select>
+    </div>
+    <div class="controls">
+      <span id="counter">01 / 06</span>
+      <button type="button" aria-label="Предыдущий кадр"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      <button type="button" aria-label="Следующий кадр"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <figure>
+    <div class="viewer">
+      <img class="updated" src="screens/car-4-1.png" alt="Новая версия. Mercedes-AMG GT R">
+      <div class="compare"><img src="screens/car-4-0.png" alt="Исходная версия. Mercedes-AMG GT R"></div>
+      <span class="cap before">Было</span>
+      <span class="cap after">Стало</span>
+      <div class="line" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Доля исходного кадра слева" aria-describedby="hint">
+    </div>
+    <figcaption class="info"><span id="hint">Перетащите линию для сравнения кадров</span><button id="enlarge" type="button" aria-haspopup="dialog">Увеличить ↗</button></figcaption>
+  </figure>
+  <dialog aria-labelledby="enlarged-name">
+    <div class="dialog-bar">
+      <strong id="enlarged-name"></strong>
+      <a id="zoom" href="./screens/car-4-1.png" target="_blank" rel="noopener">Новый кадр 1:1 ↗</a>
+      <button type="button" aria-label="Закрыть сравнение" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button>
+    </div>
+  </dialog>
+  <div class="scenes" role="group" aria-label="Ракурсы автомобиля">
+    <button type="button" data-scene="car" aria-label="Общий вид" aria-pressed="true"><img loading="lazy" decoding="async" src="./screens/car-4-1.png" alt="">Общий вид</button>
+    <button type="button" data-scene="orbit" aria-label="Вид сзади" aria-pressed="false"><img loading="lazy" decoding="async" src="./screens/orbit-4-1.png" alt="">Вид сзади</button>
+    <button type="button" data-scene="front" aria-label="Тоннель" aria-pressed="false"><img loading="lazy" decoding="async" src="./screens/front-4-1.png" alt="">Тоннель</button>
+    <button type="button" data-scene="wheel" aria-label="Колесо" aria-pressed="false"><img loading="lazy" decoding="async" src="./screens/wheel-4-1.png" alt="">Колесо</button>
+    <button type="button" data-scene="rear" aria-label="Фонари" aria-pressed="false"><img loading="lazy" decoding="async" src="./screens/rear-4-1.png" alt="">Фонари</button>
+    <button type="button" data-scene="parked" aria-label="Гараж" aria-pressed="false"><img loading="lazy" decoding="async" src="./screens/parked-4-1.png" alt="">Гараж</button>
+  </div>
+</section>
+<section class="stats" aria-label="Результаты измерений">
+  <h2>Производительность</h2>
+  <p class="rig">Radeon RX 7800 XT · Chrome 159 · 1440 × 900<br>Медиана 5 запусков на версию, для ОЗУ — 3</p>
+  <dl><div class="measure"><dt>Загрузка моделей при старте<b>−86%</b></dt><dd><span>14,76</span><span class="arr">→</span><strong>2,04 <small>МБ</small></strong></dd><div class="meter" aria-hidden="true"><i style="width:13.8%"></i></div></div>
+<div class="measure"><dt>Оперативная память Chrome на старте<b>−29%</b></dt><dd><span>327</span><span class="arr">→</span><strong>234 <small>МБ</small></strong></dd><div class="meter" aria-hidden="true"><i style="width:71.4%"></i></div></div>
+<div class="measure"><dt>Вызовы отрисовки при вращении<b>−64%</b></dt><dd><span>220</span><span class="arr">→</span><strong>80</strong></dd><div class="meter" aria-hidden="true"><i style="width:36.4%"></i></div></div>
+<div class="measure"><dt>Время GPU за кадр в гараже<b>−72%</b></dt><dd><span>1,99</span><span class="arr">→</span><strong>0,56 <small>мс</small></strong></dd><div class="meter" aria-hidden="true"><i style="width:28.0%"></i></div></div></dl>
+  <div class="verified"><strong>Все 6 моделей сохранены</strong>Совпадают файлы моделей и число треугольников каждой детали. Сглаживание 4×, тени и отражения сохранены. В 134 парах 3D-кадров разница не превысила 2 из 255 на канал.</div>
+</section>
+</main>
+<details>
+  <summary>Как проходило сравнение</summary>
+  <div class="notes">
+    <p>Обе сборки запускались по очереди в новом профиле Chrome на одном ПК. Размер буфера WebGL составлял 2160 × 1350. Нажмите на название автомобиля, чтобы выбрать модель. При переключении машин сохраняется ракурс. Слева в каждом сравнении исходная версия, справа оптимизированная. По ссылкам вверху открываются полноценные интерактивные сцены.</p>
+    <p>Сравнивались кадры всех шести машин, крупные планы, гараж, переход с Mercedes-AMG на Bugatti и поворот на 360°. Цвет и прозрачность проверялись по значениям RGBA до масштабирования браузером. Для проверки движения виртуальные часы обеих сцен останавливались в одни и те же моменты.</p>
+    <p>Объём моделей измерялся через 5,35 секунды после готовности первого автомобиля без действий пользователя. Для неподвижного автомобиля обе версии за 650 мс не запросили ни одного нового кадра WebGL.</p>
+    <p>Для замеров ОЗУ в Windows запускали отдельный Chrome с одной вкладкой. Сложили объём частной оперативной памяти его семи процессов, включая сам браузер. Пустая вкладка занимала около 122 МБ. После загрузки гаража память уменьшилась с 410 до 394 МБ. Видеопамять в эти числа не входит. <a href="./windows.json" target="_blank" rel="noopener">Память и время CPU ↗</a></p>
+    <p>Команды отрисовки подсчитаны при вращении AMG. Время GPU получено аппаратным таймером WebGL при последовательном наведении на AMG, McLaren и Ferrari в гараже. В кадре участвуют до двух движущихся машин. При вращении AMG время GPU составляло 0,667 и 0,668 мс на кадр. За три перехода между машинами суммарное время GPU составило 693 и 646 мс. При возврате к Bugatti медиана на кадр составила 1,31 и 2,54 мс.</p>
+    <p>При первом визите машина становилась доступна за 1,55 с вместо 1,94 с. При переходе клавишей с Bugatti на AMG анимация начиналась через 67 мс вместо 30 мс, а все модели в гараже появлялись через 186 мс вместо 44 мс. При ограничении сети до 20 Мбит/с, задержке 60 мс и замедлении CPU в четыре раза последнее авто появлялось через 2,58 с после открытия гаража. В исходной версии на это ушло 100–103 мс, так как машины уже загрузились в фоне. <a href="./network.json" target="_blank" rel="noopener">Замеры с ограничениями ↗</a></p>
+    <p>На экране 1440 × 900 обе версии получали около 60 вызовов анимации в секунду. При 2560 × 1440 во время первого перехода к AMG в чистом профиле Chrome зафиксирована пауза до 67 мс в исходной версии и до 83 мс в новой. При трёх повторных открытиях в том же окне пауза не повторилась. Частота вызовов анимации может отличаться от частоты вывода кадров на экран. <a href="./timing.json" target="_blank" rel="noopener">Интервалы между кадрами ↗</a></p>
+    <p>Замеры относятся к этому ПК и локальному серверу. Без аппаратного ускорения крупная модель по-прежнему тяжёлая для процессора. <a href="./measurements.json" target="_blank" rel="noopener">Замеры WebGL ↗</a></p>
+  </div>
+</details>
+<footer class="foot">
+  <span>APEX · Сборка f9831c9 и оптимизированная версия</span>
+  <a href="./after/credits.html" target="_blank" rel="noopener">Авторы моделей ↗</a>
+</footer>
+</div>
+<script>
+const viewer = document.querySelector('.viewer')
+const range = viewer.querySelector('input')
+function split() {
+  viewer.style.setProperty('--cut', range.value + '%')
+  range.setAttribute('aria-valuetext', range.value + '% исходной версии')
+  viewer.querySelector('.before').hidden = range.valueAsNumber < 22
+  viewer.querySelector('.after').hidden = range.valueAsNumber > 78
+}
+range.addEventListener('input', split)
+split()
+const tabs = Array.from(document.querySelectorAll('.scenes button'))
+const model = document.querySelector('.picker select')
+const dialog = document.querySelector('dialog')
+const enlarge = document.querySelector('#enlarge')
+let current = 0
+let selection = 0
+function path(tab, side) {
+  return './screens/' + tab.dataset.scene + '-' + model.value + '-' + side + '.png'
+}
+async function show(index) {
+  const request = ++selection
+  current = (index + tabs.length) % tabs.length
+  const tab = tabs[current]
+  const description = model.selectedOptions[0].textContent + ' · ' + tab.getAttribute('aria-label')
+  const pair = [0, 1].map(side => {
+    const image = new Image()
+    image.src = path(tab, side)
+    return image
+  })
+  await Promise.all(pair.map(image => image.decode()))
+  if (request !== selection) return
+  const original = viewer.querySelector('.compare img')
+  const updated = viewer.querySelector('.updated')
+  original.src = pair[0].src
+  updated.src = pair[1].src
+  original.alt = 'Исходная версия. ' + description
+  updated.alt = 'Новая версия. ' + description
+  tabs.forEach((button, i) => button.setAttribute('aria-pressed', String(current === i)))
+  document.querySelector('h1').textContent = model.selectedOptions[0].textContent
+  document.querySelector('#counter').textContent = String(current + 1).padStart(2, '0') + ' / 06'
+  document.querySelector('#enlarged-name').textContent = description
+  document.querySelector('#zoom').href = updated.src
+}
+function changeCar() {
+  tabs.forEach(tab => { tab.querySelector('img').src = path(tab, 1) })
+  show(current)
+}
+model.addEventListener('change', changeCar)
+tabs.forEach((tab, i) => tab.addEventListener('click', () => show(i)))
+document.querySelectorAll('.controls button').forEach((button, i) => button.addEventListener('click', () => show(current + (i ? 1 : -1))))
+enlarge.addEventListener('click', () => {
+  dialog.append(viewer)
+  dialog.showModal()
+  range.focus()
+})
+dialog.querySelector('button').addEventListener('click', () => dialog.close())
+dialog.addEventListener('close', () => {
+  document.querySelector('figure').prepend(viewer)
+  enlarge.focus({ preventScroll: true })
+})
+changeCar()
+if (location.protocol === 'file:') {
+  document.querySelector('nav').hidden = true
+  document.querySelector('nav').style.display = 'none'
+  document.querySelector('#offline').hidden = false
+}
+</script>
+</body>
+</html>

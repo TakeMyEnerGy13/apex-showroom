@@ -72,6 +72,7 @@ export function createGate(select: (index: number) => void) {
   })
   point(0)
   return {
+    buttons,
     mark(index: number) {
       selected = index
       buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)))

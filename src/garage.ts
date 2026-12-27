@@ -84,5 +84,5 @@ export function createGarage(current: () => number, select: (index: number) => v
     const position = index < 0 ? current() : index
     slots[(position + delta[event.key] + slots.length) % slots.length].focus()
   })
-  return { dialog, open }
+  return { dialog, open, openButton }
 }

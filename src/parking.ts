@@ -1,10 +1,67 @@
 import {
-  DirectionalLight, Group, HemisphereLight, PerspectiveCamera, Scene,
+  DirectionalLight, FramebufferTexture, Group, HemisphereLight, PerspectiveCamera, Scene,
+  ShaderMaterial, Vector2, Vector4,
   type Texture, type WebGLRenderer
 } from 'three'
+import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js'
 import { cars } from './cars'
 import { reduced } from './motion'
 import { loadVehicle, type Vehicle } from './vehicle'
+
+function staticBays(renderer: WebGLRenderer) {
+  const cache = new Map<number, { texture: FramebufferTexture, bounds: Vector4 }>()
+  const rect = new Vector4()
+  const origin = new Vector2()
+  const tile = { value: null as FramebufferTexture | null }
+  const quad = new FullScreenQuad(new ShaderMaterial({
+    uniforms: { tile, origin: { value: origin } },
+    depthTest: false,
+    depthWrite: false,
+    vertexShader: `
+      void main() {
+        gl_Position = vec4(position.xy, 0., 1.);
+      }
+    `,
+    fragmentShader: `
+      uniform sampler2D tile;
+      uniform vec2 origin;
+      void main() {
+        gl_FragColor = texelFetch(tile, ivec2(gl_FragCoord.xy - origin), 0);
+      }
+    `
+  }))
+
+  function restore(index: number) {
+    renderer.getCurrentViewport(rect)
+    origin.set(rect.x, rect.y)
+    const bay = cache.get(index)
+    if (!bay?.bounds.equals(rect)) return false
+    tile.value = bay.texture
+    quad.render(renderer)
+    return true
+  }
+
+  function capture(index: number) {
+    const { width, height } = renderer.domElement
+    if (rect.x < 0 || rect.y < 0 || rect.x + rect.z > width || rect.y + rect.w > height) return
+    let bay = cache.get(index)
+    if (!bay || bay.bounds.z !== rect.z || bay.bounds.w !== rect.w) {
+      bay?.texture.dispose()
+      bay = { texture: new FramebufferTexture(rect.z, rect.w), bounds: new Vector4() }
+      cache.set(index, bay)
+    }
+    bay.bounds.copy(rect)
+    renderer.copyFramebufferToTexture(bay.texture, origin)
+  }
+
+  function clear() {
+    tile.value = null
+    cache.forEach(bay => bay.texture.dispose())
+    cache.clear()
+  }
+
+  return { restore, capture, clear }
+}
 
 export function createParking(renderer: WebGLRenderer, environment: Texture, prepare: (car: Vehicle) => Promise<unknown>) {
   const canvas = renderer.domElement
@@ -16,6 +73,7 @@ export function createParking(renderer: WebGLRenderer, environment: Texture, pre
   scene.add(key, new HemisphereLight(0xe4eeff, 0x9ea0aa, .47))
   const camera = new PerspectiveCamera(12, 2.5, .15, 25)
   const parked = new Map<number, Group>()
+  const still = staticBays(renderer)
   const angles = cars.map(() => 0)
   let slots: HTMLButtonElement[] = []
   let focus = -1
@@ -50,6 +108,11 @@ export function createParking(renderer: WebGLRenderer, environment: Texture, pre
         invalidate()
       } else angles[index] = target
       const angle = angles[index]
+      if (slot.getAttribute('aria-busy') !== 'false') slot.setAttribute('aria-busy', 'false')
+      if (bottom + h <= 0 || bottom >= height || !w || !h) continue
+      renderer.setViewport(left, bottom, w, h)
+      renderer.setScissor(left, bottom, w, h)
+      if (!angle && still.restore(index)) continue
       const yaw = .96 - .42 * angle
       const distance = 10.1 - angle * 1.18
       camera.position.set(-Math.sin(yaw) * distance, 1.76 - angle * .35, Math.cos(yaw) * distance)
@@ -60,11 +123,9 @@ export function createParking(renderer: WebGLRenderer, environment: Texture, pre
       camera.projectionMatrix.elements[8] = .058
       scene.environmentIntensity = .81 + .19 * angle
       scene.add(root)
-      renderer.setViewport(left, bottom, w, h)
-      renderer.setScissor(left, bottom, w, h)
       renderer.render(scene, camera)
       scene.remove(root)
-      slot.setAttribute('aria-busy', 'false')
+      if (!angle) still.capture(index)
     }
     renderer.setScissorTest(false)
     renderer.setViewport(0, 0, width, height)
@@ -114,6 +175,7 @@ export function createParking(renderer: WebGLRenderer, environment: Texture, pre
     frame = 0
     focus = -1
     angles.fill(0)
+    still.clear()
     stage.prepend(canvas)
     canvas.removeAttribute('aria-hidden')
   }
@@ -123,5 +185,10 @@ export function createParking(renderer: WebGLRenderer, environment: Texture, pre
     invalidate()
   }
 
-  return { show, close, turn, prepareBay, invalidate, get open() { return open } }
+  function resize() {
+    still.clear()
+    invalidate()
+  }
+
+  return { show, close, turn, resize, invalidate, get open() { return open } }
 }

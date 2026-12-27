@@ -7,6 +7,10 @@ const selected = async (page: Page, name: string) => {
 }
 
 test('a browser without WebGL 2 offers a retry without dead car controls', async ({ page }) => {
+  const models: string[] = []
+  page.on('request', request => {
+    if (request.url().endsWith('.glb')) models.push(request.url())
+  })
   await page.addInitScript(() => {
     const getContext = HTMLCanvasElement.prototype.getContext
     Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
@@ -21,6 +25,7 @@ test('a browser without WebGL 2 offers a retry without dead car controls', async
   await expect(page.getByRole('button')).toHaveCount(1)
   await expect(page.getByRole('img')).toHaveCount(0)
   await expect(page.locator('main')).toHaveAttribute('aria-busy', 'false')
+  expect(models).toEqual([])
 })
 
 test('the first scene shows a complete car and its own performance data', async ({ page }) => {

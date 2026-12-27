@@ -1,7 +1,7 @@
 import { cars } from './cars'
 import { enableOrbit } from './orbit'
 import { createStudio } from './studio'
-import type { Vehicle } from './vehicle'
+import { loadVehicle, type Vehicle } from './vehicle'
 import { createGate } from './gate'
 import { createGarage } from './garage'
 import { brake, clamp, range, reduced, smooth } from './motion'
@@ -11,7 +11,9 @@ import { createTour } from './tour'
 const main = document.querySelector('main')!
 const stage = document.querySelector<HTMLElement>('#stage')!
 const canvas = stage.querySelector<HTMLCanvasElement>('.viewport')!
-const context = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'high-performance' })
+const context = canvas.getContext('webgl2', { alpha: true, antialias: true })
+let active: Scene
+if (context) active = createScene(cars[0])
 const studio = context && createStudio(canvas, context)
 const gate = createGate(select)
 const identity = document.querySelector<HTMLElement>('.identity')!
@@ -20,13 +22,13 @@ const failure = document.querySelector<HTMLElement>('.failure')!
 const leftControls = document.querySelectorAll<HTMLElement>('.wordmark, .arrows button:first-child')
 const rightControls = document.querySelectorAll<HTMLElement>('nav, .arrows button:last-child')
 const wrap = (index: number) => (index + cars.length) % cars.length
+const connection = (navigator as Navigator & { connection?: { saveData: boolean } }).connection
 
 let current = 0
 let target = 0
 let direction = 1
 let shifting = true
 let vehicle: Vehicle | null = null
-let active: Scene
 const garage = createGarage(() => target, select, studio)
 const tour = createTour({
   render(position, drive = 0) {
@@ -39,6 +41,7 @@ const tour = createTour({
   },
   index: () => current,
   shifting: () => shifting,
+  prepareGarage,
   showGarage: garage.open
 })
 
@@ -209,8 +212,46 @@ function step(sign: number) {
   select(target + sign, sign)
 }
 
-document.querySelectorAll('.arrows button').forEach((button, i) => {
-  button.addEventListener('click', () => step(i ? 1 : -1))
+function prepareGarage() {
+  if (!studio || connection?.saveData || garage.dialog.open) return
+  for (const car of cars) loadVehicle(car).catch(() => null)
+}
+
+function prepareShift(index: number) {
+  if (!studio || index === target || shifting || garage.dialog.open) return
+  const car = cars[index]
+  loadVehicle(car).then(studio.prepare, () => null)
+  const { room, emblem } = artwork(car)
+  for (const src of [room, emblem]) {
+    const image = new Image()
+    image.fetchPriority = 'low'
+    image.src = src
+  }
+}
+
+function anticipate(button: HTMLButtonElement, prepare: () => void, delay = 100) {
+  if (!studio || connection?.saveData) return
+  let timer = 0
+  function cancel() {
+    clearTimeout(timer)
+  }
+  function hint() {
+    cancel()
+    timer = window.setTimeout(prepare, delay)
+  }
+  button.addEventListener('pointerenter', hint)
+  button.addEventListener('focus', hint)
+  button.addEventListener('pointerleave', cancel)
+  button.addEventListener('blur', cancel)
+  button.addEventListener('click', cancel)
+}
+
+anticipate(garage.openButton, prepareGarage, 220)
+gate.buttons.forEach((button, index) => anticipate(button, () => prepareShift(index)))
+document.querySelectorAll<HTMLButtonElement>('.arrows button').forEach((button, i) => {
+  const sign = i ? 1 : -1
+  anticipate(button, () => prepareShift(wrap(target + sign)))
+  button.addEventListener('click', () => step(sign))
 })
 
 window.addEventListener('keydown', event => {
@@ -224,22 +265,6 @@ window.addEventListener('keydown', event => {
   if (/^[1-6]$/.test(event.key)) select(Number(event.key) - 1)
 })
 
-async function warmGarage() {
-  const connection = (navigator as Navigator & { connection?: { saveData: boolean } }).connection
-  if (!studio || connection?.saveData) return
-  await studio.parking.prepareBay(0)
-  for (const index of [1, 5, 2, 3, 4]) {
-    const car = cars[index]
-    const { room, emblem } = artwork(car)
-    for (const src of [room, emblem]) {
-      const preload = new Image()
-      preload.fetchPriority = 'low'
-      preload.src = src
-    }
-    await studio.parking.prepareBay(index)
-  }
-}
-
 async function start() {
   if (!studio) {
     main.classList.add('unsupported')
@@ -250,7 +275,6 @@ async function start() {
     return
   }
   readout(0)
-  active = createScene(cars[0])
   stage.append(active.scene)
   active.lift(0, 1)
   active.emblem(0)
@@ -258,7 +282,6 @@ async function start() {
   if (vehicle) {
     await studio.prepare(vehicle)
     arrive(active, vehicle)
-    window.setTimeout(warmGarage, 1400)
   } else {
     failed(0)
   }

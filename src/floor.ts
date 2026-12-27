@@ -102,6 +102,12 @@ export function createFloor(renderer: WebGLRenderer, world: Scene) {
     uniforms.texel.value.set(1 / target.width, 1 / target.height)
   }
 
+  function prepare(root: Group | Scene) {
+    renderer.setRenderTarget(target)
+    renderer.compile(root, camera, world)
+    renderer.setRenderTarget(null)
+  }
+
   function reflect(view: PerspectiveCamera, focus: Vector3, vehicle: Vehicle, tunnel: number, day: number, brake: number) {
     const { front, rear, root } = vehicle
     uniforms.rig.value.set(root.position.x, root.position.z, Math.sin(root.rotation.y), Math.cos(root.rotation.y))
@@ -123,5 +129,5 @@ export function createFloor(renderer: WebGLRenderer, world: Scene) {
     floor.visible = true
   }
 
-  return { reflect, resize }
+  return { reflect, resize, prepare }
 }

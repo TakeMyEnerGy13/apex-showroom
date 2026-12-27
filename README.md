@@ -2,7 +2,7 @@
 
 [![A copper Bugatti Chiron Pur Sport in the APEX showroom](docs/showroom.webp)](docs/demo.mp4)
 
-[Watch the walkthrough](docs/demo.mp4) · [Compare the Mercedes bodywork](docs/amg-before-after.webp) · [Model data](docs/models.md) · [Artwork and credits](docs/artwork.md)
+[Watch the walkthrough](docs/demo.mp4) · [Compare the Mercedes bodywork](docs/amg-before-after.webp) · [Performance comparison](docs/performance/README.md) · [Model data](docs/models.md) · [Artwork and credits](docs/artwork.md)
 
 APEX is a real-time Three.js showroom. Drag the car to orbit it, tap 360° for a full turn, or pick a gear to change cars. The outgoing car accelerates, the next one turns in and settles under braking. Each has a separate chassis, four rolling wheels, steering hubs and brake calipers.
 
@@ -54,7 +54,9 @@ The production check runs TypeScript and Vite, decodes all six GLBs and verifies
 - [The tour](src/tour.ts) maps scroll input to a [perspective camera](src/camera.ts) and a [modelled tunnel](src/tunnel.ts). [Garage views](src/parking.ts) reuse the same renderer and geometry in six separate viewports.
 - The walls and garage backgrounds are still artwork. [The sign](src/lettering.ts) uses custom outlines, brushed shading and a moving reflection. All cars, including the garage previews, use local GLBs. The site is silent.
 
-The Bugatti loads first (2.04 MB). The six files total 14.76 MB. Other cars are fetched in the background where data-saving preferences allow. The assets, decoder and font are served locally. The [credits](docs/artwork.md) identify each model, artist, licence and adaptation.
+The first visit loads the Bugatti (2.04 MB). The six files total 14.76 MB. Hovering over or focusing a gear or arrow starts loading its car. The garage loads the collection. Data Saver defers speculative requests until selection. The assets, decoder and font are served locally. The [credits](docs/artwork.md) identify each model, artist, licence and adaptation.
+
+[The performance report](docs/performance/README.md) includes the before and after measurements, first-use delays, visual checks and the commands to reproduce them. When running the browser suite with software rendering, use `npm test -- --browser=all --workers=1` to avoid contention between test workers.
 
 The [motion study](PLANS.md) takes its opening rhythm from [WebLoved’s car dealership concept](https://www.youtube.com/shorts/MXitpR24-uA). Interaction references from Open UI include the [Bevel picker](https://github.com/21ar/open-ui/blob/main/guides/references/1641945550/DESIGN.md) for drag distance, [Apple’s style carousel](https://github.com/21ar/open-ui/blob/main/guides/references/1540973130/DESIGN.md) for synchronised colour changes and [Ferrari Luce](https://github.com/21ar/open-ui/blob/main/guides/references/3325970406/DESIGN.md) for instrument transitions.
 

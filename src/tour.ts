@@ -6,6 +6,7 @@ interface Controls {
   render: (position: number, drive?: number) => void
   index: () => number
   shifting: () => boolean
+  prepareGarage: () => void
   showGarage: () => void
 }
 
@@ -119,6 +120,7 @@ export function createTour(controls: Controls) {
   function driveAway() {
     if (driving) return
     driving = true
+    controls.prepareGarage()
     if (animation) cancelAnimationFrame(animation)
     paint(3)
     const start = performance.now()
