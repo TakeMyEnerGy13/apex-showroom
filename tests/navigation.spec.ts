@@ -11,11 +11,11 @@ test('garage presents seven cars and lets you return to a different studio', asy
   await expect(dialog.locator('canvas.viewport')).toHaveCount(1)
   await expect(dialog.locator('.bay[aria-busy=false]')).toHaveCount(7)
   await expect(dialog.locator('img')).toHaveCount(0)
-  await expect(dialog.getByRole('button', { name: /Select Bugatti/ })).toHaveAttribute('aria-current', 'true')
+  await expect(dialog.getByRole('button', { name: /Select Lada/ })).toHaveAttribute('aria-current', 'true')
   await page.keyboard.press('ArrowRight')
   await page.keyboard.press('Escape')
   await expect(open).toBeFocused()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Chiron Pur Sport')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('2105 VFTS')
   await open.click()
   await dialog.getByRole('button', { name: 'Select Porsche 911 GT3' }).click()
   await expect(dialog).toBeHidden()
@@ -30,7 +30,7 @@ test('garage presents seven cars and lets you return to a different studio', asy
 
 test('the mobile garage is usable without horizontal scroll', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 })
-  await page.goto('/')
+  await page.goto('/?car=chiron')
   await page.getByRole('button', { name: 'Garage', exact: true }).click()
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeVisible()

@@ -18,7 +18,7 @@ test('scrolling opens the selected car’s story and returns to the same gear', 
 
 test('the three camera stops work in reduced motion and connect to the garage', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/')
+  await page.goto('/?car=chiron')
   await ready(page)
   await page.getByRole('button', { name: /Explore/ }).click()
   await expect(page.getByRole('heading', { name: /Built for corners/i })).toBeVisible()
@@ -63,7 +63,7 @@ test('each car has its own rear view, including on a phone', async ({ page }) =>
 })
 
 test('one wheel notch opens the tour and the reverse notch returns to the showroom', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/?car=chiron')
   await ready(page)
   await page.mouse.wheel(0, 100)
   await expect(page.getByRole('heading', { name: /Built for corners/i })).toBeVisible()
@@ -74,7 +74,7 @@ test('one wheel notch opens the tour and the reverse notch returns to the showro
 
 test('the first tunnel stop keeps the car nose, roof and all text inside the frame', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/')
+  await page.goto('/?car=chiron')
   await ready(page)
   await page.getByRole('button', { name: /Explore/ }).click()
   for (const [width, height] of [[1440, 900], [1920, 1080], [768, 1024], [390, 844], [320, 568], [568, 320]]) {

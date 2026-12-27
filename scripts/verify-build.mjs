@@ -122,7 +122,7 @@ async function checkTouch(browser, url) {
   await touch('touchEnd', 0)
   await phone.getByRole('button', { name: 'Reset view' }).tap()
   await expect(phone.getByRole('button', { name: 'Rotate car' })).toBeVisible()
-  const source = await phone.getByRole('button', { name: /1\. Bugatti/ }).boundingBox()
+  const source = await phone.getByRole('button', { name: /7\. Lada/ }).boundingBox()
   const target = await phone.getByRole('button', { name: /6\. McLaren/ }).boundingBox()
   const dispatch = (type, fraction) => session.send('Input.dispatchTouchEvent', {
     type,
@@ -173,7 +173,8 @@ try {
   })
   await page.goto(url)
   await ready(page)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Chiron Pur Sport')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('2105 VFTS')
+  await expect(page.getByRole('button', { name: /7\. Lada/, pressed: true })).toBeVisible()
   for (let gear = 1; gear <= models.length; gear++) {
     await page.keyboard.press(String(gear))
     await ready(page)

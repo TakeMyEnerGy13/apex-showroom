@@ -37,7 +37,7 @@ test('opening the Lada alone renders the GigaChat wrap with intact UVs in box 07
   })
   const script = page.waitForRequest(request => new URL(request.url()).pathname === '/src/vehicle.ts')
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/?car=lada')
+  await page.goto('/')
   await ready(page)
   await expect(page.getByRole('button', { name: /7\. Lada 2105 VFTS/, pressed: true })).toHaveClass(/engaged/)
   await expect(page.locator('.scene[data-car=lada] .sign canvas')).toHaveCount(6)
@@ -84,7 +84,7 @@ test('a low side angle keeps each car inside a portrait screen', async ({ page }
 
 test('dragging on the WebGL car gives a new view of the same model', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/')
+  await page.goto('/?car=chiron')
   const canvas = page.locator('#stage canvas[role="img"]')
   await expect(canvas).toBeVisible()
   expect(await canvas.evaluate((el: HTMLCanvasElement) => !!el.getContext('webgl2'))).toBe(true)

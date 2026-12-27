@@ -28,30 +28,32 @@ test('a browser without WebGL 2 offers a retry without dead car controls', async
   expect(models).toEqual([])
 })
 
-test('the first scene shows a complete car and its own performance data', async ({ page }) => {
+test('the first scene opens with the GigaChat Lada in seventh gear', async ({ page }) => {
   await page.goto('/')
-  await selected(page, 'Chiron Pur Sport')
-  const car = page.getByRole('img', { name: /Chiron Pur Sport/ })
+  await selected(page, '2105 VFTS')
+  const car = page.getByRole('img', { name: /Lada 2105 VFTS/ })
   await expect(page.locator('main')).toHaveAttribute('aria-busy', 'false')
   expect(await car.evaluate((el: HTMLCanvasElement) => el.getContext('webgl2')?.isContextLost())).toBe(false)
   await expect(car).toBeInViewport({ ratio: 0.99 })
-  await expect(page.getByText('1,500', { exact: true })).toBeVisible()
-  await expect(page.getByText('350', { exact: true })).toBeVisible()
+  await expect(page.locator('.gate .engaged')).toHaveText('7')
+  await expect(page.locator('.engine')).toContainText('GigaChat Racing')
+  await expect(page.getByText('160', { exact: true })).toBeVisible()
+  await expect(page.getByText('192', { exact: true })).toBeVisible()
 })
 
 test('arrows change the car, specs and gear together, including wraparound', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Next car' }).click()
-  await selected(page, 'SF90 Stradale')
-  await expect(page.getByText('1,000', { exact: true })).toBeVisible()
-  await page.keyboard.press('ArrowLeft')
   await selected(page, 'Chiron Pur Sport')
-  await page.getByRole('button', { name: 'Previous car' }).click()
+  await expect(page.getByText('1,500', { exact: true })).toBeVisible()
+  await page.keyboard.press('ArrowLeft')
   await selected(page, '2105 VFTS')
+  await page.getByRole('button', { name: 'Previous car' }).click()
+  await selected(page, '765LT')
 })
 
 test('the last selection wins during consecutive shifts', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/?car=chiron')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   for (const key of ['ArrowRight', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'ArrowRight']) {
     await page.keyboard.press(key)
@@ -62,7 +64,8 @@ test('the last selection wins during consecutive shifts', async ({ page }) => {
 
 test('the seven-speed gate supports direct jumps without movement in reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/')
+  await page.goto('/?car=chiron')
+  await selected(page, 'Chiron Pur Sport')
   await page.getByRole('button', { name: /Lada 2105/ }).click()
   await selected(page, '2105 VFTS')
   await expect(page.getByText('160', { exact: true })).toBeVisible()
@@ -90,7 +93,7 @@ test('the seventh gear skips the empty slot and wraps between McLaren and Bugatt
 
 test('a short drag cancels and swiping the wall selects the next car', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('/')
+  await page.goto('/?car=chiron')
   await selected(page, 'Chiron Pur Sport')
   for (const x of [266, 80]) {
     await page.mouse.move(280, 269)
@@ -112,7 +115,7 @@ test('dragging the shifter between slots selects the released gear', async ({ pa
     await page.mouse.move(end.x + end.width / 2, end.y + end.height / 2, { steps: 8 })
     await page.mouse.up()
   }
-  await drag('Chiron', 'GT R')
+  await drag('2105 VFTS', 'GT R')
   await selected(page, 'GT R')
   await drag('GT R', '765LT')
   await selected(page, '765LT')
@@ -123,7 +126,7 @@ test('dragging the shifter between slots selects the released gear', async ({ pa
 test('a failed download keeps the last car on screen and lets you retry', async ({ page }) => {
   await page.route('**/models/sf90.glb', route => route.abort())
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/')
+  await page.goto('/?car=chiron')
   await page.getByRole('button', { name: 'Next car' }).click()
   const retry = page.getByRole('button', { name: 'Retry' })
   await expect(retry).toBeVisible()

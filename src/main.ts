@@ -13,7 +13,8 @@ const stage = document.querySelector<HTMLElement>('#stage')!
 const canvas = stage.querySelector<HTMLCanvasElement>('.viewport')!
 const context = canvas.getContext('webgl2', { alpha: true, antialias: true })
 const requested = new URLSearchParams(location.search).get('car')
-let current = Math.max(0, cars.findIndex(car => car.id === requested))
+let current = cars.findIndex(car => car.id === requested)
+if (current === -1) current = cars.findIndex(car => car.id === 'lada')
 let active: Scene
 if (context) active = createScene(cars[current])
 const studio = context && createStudio(canvas, context)
