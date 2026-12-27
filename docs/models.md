@@ -1,14 +1,14 @@
 # Models and manufacturer references
 
-The display uses metric horsepower (PS), newton-metres, kilometres per hour and seconds. Ferrari and Lamborghini use CV for metric horsepower. For the 296 GTB the power figure includes the hybrid system. The 911 GT3 data describe the 992.1 with the seven-speed PDK transmission. A trailing + on a top speed carries over a manufacturer figure stated as greater than the nominal value.
+The display uses metric horsepower (PS), newton-metres, kilometres per hour and seconds. Ferrari and Lamborghini use CV for metric horsepower. The Ferrari's power includes all three electric motors. Its torque figure refers to the petrol engine. The Porsche is the 2015 991 GT3 RS with seven-speed PDK. A trailing + on a top speed carries over a manufacturer figure stated as greater than the nominal value.
 
 | Model | PS | 0–100 km/h | km/h | Nm | Manufacturer data |
 | --- | ---: | ---: | ---: | ---: | --- |
 | Bugatti Chiron Pur Sport | 1,500 | 2.3 | 350 | 1,600 | [Powertrain and gearing](https://newsroom.bugatti.com/press-releases/the-technology-of-the-bugatti-chiron-pur-sport-in-detail), [performance](https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-pur-sport-test-drives-at-the-hockenheimring), [magnesium wheels](https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-pur-sport-drifting-the-c) |
-| Ferrari 296 GTB | 830 | 2.9 | 330+ | 740 | [Hybrid drivetrain and braking](https://www.ferrari.com/content/dam/ferrari-fcom/old/pdf/CS_296_GTB_final_gbr.pdf), [technical data](https://cdn.ferrari.com/cms/network/media/pdf/CS_296_GTB_final_gbr.pdf#page=15) |
-| Porsche 911 GT3 | 510 | 3.4 | 318 | 470 | [992.1 model dossier and specifications](https://newsroom.porsche.com/dam/jcr:fb50dab0-0b3d-4b2d-b4d7-70e42fc381cf/PAG_992_GT3_EN.pdf#page=9) |
-| Mercedes-AMG GT R PRO | 585 | 3.6 | 318 | 700 | [Technical data, suspension and braking system](https://media.mercedes-benz.com/en/article/ae759dcb-5bdc-4fbc-aacc-a0c39517c1fb) |
+| Ferrari SF90 Stradale | 1,000 | 2.5 | 340 | 800 | [Hybrid powertrain and technical data](https://cdn.ferrari.com/cms/network/media/pdf/pr_ferrari_sf90_stradale_gbr.pdf#page=12) |
+| Porsche 911 GT3 RS | 500 | 3.3 | 310 | 460 | [Specifications](https://newsroom.porsche.com/dam/jcr%3A7f173f4d-b559-4fc2-a40b-bd9d877a2606/PM_Shanghai_2015_EN_nach%20Fertigstellung.pdf#page=7), [body and aerodynamics](https://newsroom.porsche.com/en/products/porsche-911-gt3-rs-race-car-circuit-racetrack-everyday-driving-2015-10051.html) |
+| Mercedes-AMG GT R | 585 | 3.6 | 318 | 700 | [Technical data for the AMG GT family](https://media.mercedes-benz.com/article/eb8672e7-c690-4615-84fc-37b82474fb32) |
 | Lamborghini Aventador SVJ | 770 | 2.8 | 350+ | 720 | [Performance, steering and ALA 2.0](https://www.lamborghini.com/en-en/history/aventador-svj) |
-| McLaren 750S | 750 | 2.8 | 332 | 800 | [Specifications](https://www.mclaren.com/cars/gl_en/750s), [engineering changes from the 720S](https://www.mclaren.com/cars/me_en/post/750s-five-key-facts) |
+| McLaren 765LT | 765 | 2.8 | 330 | 800 | [765LT coupé](https://www.mclaren.com/cars/me_en/legacy), [features and specifications](https://www.mclarentampabay.com/static/dealer-18342/Brochures/McLaren_765LT_Features_and_Options_Guide_Version_3_EN.pdf#page=15) |
 
 The numbers on the H-shaped selector are shortcuts to the six vehicles. The selected slot does not describe the transmission fitted to that car.

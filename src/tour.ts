@@ -1,11 +1,9 @@
-import { createCamera } from './camera'
 import { cars } from './cars'
 import { clamp, range, reduced, smooth } from './motion'
 import { profiles } from './profiles'
-import type { Scene } from './stage'
 
 interface Controls {
-  scene: () => Scene
+  render: (position: number, drive?: number) => void
   index: () => number
   shifting: () => boolean
   showGarage: () => void
@@ -22,7 +20,6 @@ export function createTour(controls: Controls) {
   const advance = get('.advance')
   const meter = document.querySelector<SVGCircleElement>('.progress')!
   const copy = get('.copy')
-  const camera = createCamera()
   const stops = get('.stops')
   tour.inert = true
   const maxScroll = () => stops.offsetHeight - innerHeight
@@ -73,7 +70,7 @@ export function createTour(controls: Controls) {
     copy.style.opacity = String(opacity)
     copy.style.transform = `translateY(${(current - value) * 70}px)`
     meter.style.strokeDashoffset = String(3 - value)
-    camera.render(controls.scene(), cars[controls.index()], value)
+    controls.render(value)
   }
 
   function tick(now: number) {
@@ -113,7 +110,6 @@ export function createTour(controls: Controls) {
     if (!position && !scrollY && !goal && !driving) return
     if (animation) cancelAnimationFrame(animation)
     animation = 0
-    if (driving) camera.run(0)
     driving = false
     goal = 0
     window.scrollTo({ top: 0, behavior: 'instant' })
@@ -128,7 +124,7 @@ export function createTour(controls: Controls) {
     const start = performance.now()
     const drive = (time: number) => {
       const t = reduced.matches ? 1 : clamp((time - start) / 1270)
-      camera.run(t)
+      controls.render(3, t)
       tour.style.opacity = String(1 - smooth(range(t, 0, .29)))
       if (t < 1) animation = requestAnimationFrame(drive)
       else {
@@ -181,7 +177,6 @@ export function createTour(controls: Controls) {
     distance = maxScroll()
     window.scrollTo({ top: Math.round(goal) * distance / 3, behavior: 'instant' })
     if (position && !driving) {
-      camera.prepare(controls.scene(), cars[controls.index()])
       paint(position)
     }
     sync()

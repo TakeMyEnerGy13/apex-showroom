@@ -4,11 +4,13 @@
 
 [Watch the walkthrough](docs/demo.mp4) · [Model data](docs/models.md) · [Artwork and credits](docs/artwork.md)
 
-APEX is an interactive showroom for six performance cars. Each shift sends the current car out of frame, moves the adjoining studio into view and raises a new metal sign behind the arriving car. Scroll down for a closer look at the car, the front wheel and the view from behind. Drive through the tunnel to reach the garage.
+APEX is a real-time Three.js showroom. Drag the car to orbit it, tap 360° for a full turn, or pick a gear to change cars. The outgoing car accelerates, the next one turns in and settles under braking. Each has a separate chassis, four rolling wheels, steering hubs and brake calipers.
+
+Explore follows the same 3D model into a light tunnel. The camera approaches the front axle, travels along the side and settles behind the rear lights. Drive away to see all six cars in the garage.
 
 ## Run locally
 
-Use Node.js 22.12 or later and npm. The site has no runtime package dependencies.
+Use Node.js 22.12 or later, npm and a browser with WebGL 2 enabled. Hardware acceleration is recommended. Three.js is the only production dependency.
 
 ```sh
 npm ci
@@ -21,7 +23,9 @@ Open [the showroom](http://127.0.0.1:5187/). For a production build, run `npm ru
 
 | Action | Mouse and touch | Keyboard |
 | --- | --- | --- |
-| Change car | Use the side arrows or swipe across the car | ← and → |
+| Change car | Use the side arrows or swipe the wall above the car | ← and → |
+| Look around | Drag the car horizontally and vertically, or tap 360° | Tab to Rotate car and press Enter |
+| Restore the camera | Tap the reset arrow | Escape |
 | Jump to a model | Tap a number or drag the gear knob | 1 through 6 |
 | Enter the tunnel | Select Explore or scroll down | ↓ or Page Down |
 | Move the camera | Scroll, swipe vertically or select Next view | ↑, ↓, Page Up, Page Down |
@@ -29,7 +33,7 @@ Open [the showroom](http://127.0.0.1:5187/). For a production build, run `npm ru
 | Return to the studio | Select Back to showroom | Home or Escape |
 | Choose from all six | Select Garage, or Drive to garage from the rear view | In the garage, use the arrows and Enter. Escape closes it. |
 
-The site follows the system setting for reduced motion. The fullscreen control appears where the browser supports it.
+With reduced motion enabled, model and camera changes are immediate. The 360° control switches to a rear view and back. The fullscreen control appears where the browser supports it.
 
 ## Verification
 
@@ -39,13 +43,18 @@ npm test -- --browser=all --workers=3
 npm run test:dist
 ```
 
-The Playwright suite checks the timing and geometry of the transitions, the gear selector, quick repeated selections, responsive layouts, the garage, the tour, keyboard access and recovery from an image download error. The production check runs TypeScript, builds the site, serves it under `/apex-showroom/`, checks the 26 image resources and exercises touch drag and tap on an emulated phone.
+The Playwright suite exercises orbit and reset, transitions, the gear selector, rapid selections, narrow and wide layouts, the garage, the tour, keyboard access, reduced motion and error recovery. Frame checks read the WebGL canvas in the test browser.
+
+The production check runs TypeScript and Vite, decodes all six GLBs, verifies scale, axle locations, tyre contact and stationary calipers, then opens the build under `/apex-showroom/`. It verifies locally served assets, the credits link, both ends of each car and touch controls on an emulated Pixel 7. Set `APEX_CHROME=chrome` to run that check in an installed Chrome browser.
 
 ## How it works
 
-- [The stage](src/stage.ts) keeps the room, lettering, bodywork, wheels, lighting and floor reflection on separate planes. [The motion timeline](src/main.ts) coordinates them with the instruments.
-- [Canvas lettering](src/lettering.ts) uses custom outlines, a brushed surface and pre-rendered shadows. Each letter and its reflection share a vertical track.
-- [The tour](src/tour.ts) maps scroll positions to [camera compositions](src/camera.ts). It uses layered 2D imagery and a separate rear view for each car. The experience is silent.
+- [The studio](src/studio.ts) renders one active [vehicle](src/vehicle.ts) with physically based finishes, studio light panels, real-time shadow maps and a second [camera below the floor](src/floor.ts) for reflections. The chassis can pitch without lifting the tyres off the ground.
+- [The motion timeline](src/main.ts) links the car's path, steering, rolling distance, suspension and lights to the incoming room, selector and instruments. The renderer rests when the scene is still.
+- [The tour](src/tour.ts) maps scroll input to a [perspective camera](src/camera.ts) and a [modelled tunnel](src/tunnel.ts). [Garage views](src/parking.ts) reuse the same renderer and geometry in six separate viewports.
+- The walls and garage backgrounds are still artwork. [The sign](src/lettering.ts) uses custom outlines, brushed shading and a moving reflection. All cars, including the garage previews, use local GLBs. The site is silent.
+
+The Bugatti loads first (2.26 MB). The six files total 10.92 MB. Other cars are fetched in the background where data-saving preferences allow. The assets, decoder and font are served locally. The [credits](docs/artwork.md) identify each model, artist, licence and adaptation.
 
 The [motion study](PLANS.md) takes its opening rhythm from [WebLoved’s car dealership concept](https://www.youtube.com/shorts/MXitpR24-uA). Interaction references from Open UI include the [Bevel picker](https://github.com/21ar/open-ui/blob/main/guides/references/1641945550/DESIGN.md) for drag distance, [Apple’s style carousel](https://github.com/21ar/open-ui/blob/main/guides/references/1540973130/DESIGN.md) for synchronised colour changes and [Ferrari Luce](https://github.com/21ar/open-ui/blob/main/guides/references/3325970406/DESIGN.md) for instrument transitions.
 

@@ -9,14 +9,14 @@ const glyphs: Record<string, [number, string]> = {
   N: [68, 'M0 0H22L48 56V0H68V100H47L20 42V100H0Z'],
   A: [78, 'M0 100 25 0H53L78 100H55L51 82H27L23 100ZM31 63H47L39 26Z'],
   V: [73, 'M0 0H23L37 70 51 0H73L49 100H24Z'],
+  L: [60, 'M0 0H22V80H60V100H0Z'],
+  F: [65, 'M0 0H65V19H23V42H59V61H23V100H0Z'],
   E: [58, 'M0 0H58V19H22V40H54V59H22V81H58V100H0Z'],
   T: [69, 'M0 0H69V20H46V100H23V20H0Z'],
   D: [66, 'M0 0H32Q66 0 66 31V69Q66 100 32 100H0ZM22 19V81H32Q44 81 44 68V32Q44 19 32 19Z'],
-  '2': [76, 'M2 14Q18 -1 40 -1Q74 -1 74 28Q74 45 52 62L29 81H76V100H0V84L33 56Q51 40 51 31Q51 19 37 19Q25 19 14 29Z'],
   '9': [82, 'M6 95 11 76Q21 82 35 82Q56 82 59 57Q48 66 33 66C10 66 0 52 0 34Q0 -1 40 -1Q82 -1 82 45Q82 101 35 101Q16 101 6 95ZM23 33Q23 49 40 49T57 33Q57 17 40 17T23 33Z'],
   '6': [82, 'M76 5 71 24Q61 18 47 18Q26 18 23 43Q34 34 49 34C72 34 82 48 82 66Q82 101 42 101Q0 101 0 55Q0 -1 47 -1Q66 -1 76 5ZM59 67Q59 51 42 51T25 67Q25 83 42 83T59 67Z'],
   G: [88, 'M85 9 75 28Q64 19 50 19Q24 19 24 50Q24 81 50 81Q59 81 66 78V62H47V44H88V91Q70 101 49 101Q0 101 0 50Q0 -1 50 -1Q70 -1 85 9Z'],
-  B: [83, 'M0 0H46Q80 0 80 26Q80 42 66 48Q83 52 83 72Q83 100 47 100H0ZM23 18V40H43Q57 40 57 29T43 18ZM23 58V82H45Q60 82 60 70T45 58Z'],
   '3': [74, 'M3 6Q16 -1 35 -1Q71 -1 71 25Q71 42 56 48Q74 53 74 71Q74 101 34 101Q13 101 0 94L5 75Q18 81 32 81Q50 81 50 69Q50 58 34 58H20V40H33Q48 40 48 29Q48 19 33 19Q20 19 7 25Z'],
   '7': [82, 'M0 0H82V19L36 100H9L55 21H0Z'],
   '5': [75, 'M6 0H73V20H25L24 36H38Q75 36 75 67Q75 101 34 101H0V80H35Q51 80 51 68Q51 56 36 56H2Z'],
@@ -84,7 +84,7 @@ export function lettering(car: Car) {
   const tokens = car.id === 'amg' ? ['bars', 'ma', 'mm', 'mg'] : car.sign.match(/911|./g)!
   const gap = car.id === 'chiron' ? 10 : 8
   const width = tokens.reduce((sum, char) => sum + (glyphs[char]?.[0] ?? 19) + gap, -gap)
-  const slant = car.id === 'amg' ? 40 : ['svj', 'mclaren'].includes(car.id) ? 18 : 0
+  const slant = car.id === 'amg' ? 40 : ['svj', '765lt'].includes(car.id) ? 18 : 0
   const resolution = Math.min(7, Math.max(3, Math.ceil(window.innerWidth * window.devicePixelRatio / width)))
   const sign = document.createElement('div')
   sign.className = 'sign'

@@ -5,8 +5,6 @@ interface Profile {
   caption: string
   detail: string
   engineering: string
-  tailHeight: number
-  tailOffset: number
 }
 
 export const profiles: Record<string, Profile> = {
@@ -16,39 +14,31 @@ export const profiles: Record<string, Profile> = {
     metric: '15%',
     caption: 'shorter gearing',
     detail: 'Magnesium wheels',
-    engineering: 'The four magnesium wheels save 16 kg. With less mass moving up and down, the suspension can follow the surface more closely.',
-    tailHeight: 45,
-    tailOffset: 17
+    engineering: 'The four magnesium wheels save 16 kg. With less mass moving up and down, the suspension can follow the surface more closely.'
   },
-  gtb: {
-    title: 'Electric torque',
-    overview: 'A single electric motor sits between the twin-turbo V6 and the gearbox. It fills in the first instant of acceleration while the turbos build boost.',
-    metric: '120°',
-    caption: 'between cylinder banks',
-    detail: 'Brake by wire',
-    engineering: 'Ferrari pairs energy recovery at the rear axle with friction braking. The front discs measure 398 mm across.',
-    tailHeight: 37,
-    tailOffset: 20
+  sf90: {
+    title: 'Three motors',
+    overview: 'Two electric motors drive the front wheels independently. A third sits between the V8 and the gearbox. Together they can add 220 PS to the engine’s output.',
+    metric: '1,000',
+    caption: 'PS combined',
+    detail: 'Electric front axle',
+    engineering: 'In electric mode the SF90 drives through its front wheels. In a fast corner, each motor can change its torque to help the car turn.'
   },
   gt3: {
-    title: 'Six throttles',
-    overview: 'The naturally aspirated flat-six has a throttle for each cylinder. The GT3 takes this layout straight from the racetrack.',
-    metric: '9,000',
-    caption: 'rpm redline',
-    detail: 'Six pistons',
-    engineering: 'A six-piston caliper grips each 408 mm front disc. Double wishbones guide the wheel as the nose settles under braking.',
-    tailHeight: 42,
-    tailOffset: 20
+    title: 'A lower centre',
+    overview: 'Porsche used magnesium for the roof and carbon fibre for both lids. Saving weight at the highest point brings the centre of gravity closer to the road.',
+    metric: '4.0 L',
+    caption: 'naturally aspirated flat-six',
+    detail: 'Open arches',
+    engineering: 'The vents above the front wheels let air escape from the wheel arches. Lower pressure inside the arches helps keep the nose planted at speed.'
   },
   amg: {
-    title: 'Circuit setup',
-    overview: 'An adjustable coilover at each corner lets the driver set compression and rebound separately. The dials click into place without tools.',
-    metric: '4.0 L',
-    caption: 'twin-turbo V8',
-    detail: 'Ceramic discs',
-    engineering: 'Lightweight wheels and ceramic composite brakes reduce the mass carried by the suspension. A carbon-fibre anti-roll bar links the front wheels.',
-    tailHeight: 44,
-    tailOffset: 21
+    title: 'Inside the V',
+    overview: 'Both turbochargers sit between the cylinder banks. Short exhaust paths feed the turbines as soon as the driver opens the throttle.',
+    metric: '700',
+    caption: 'Nm of torque',
+    detail: 'Rear steering',
+    engineering: 'At low speeds the rear wheels turn against the fronts to tighten a corner. At higher speeds they steer in the same direction for stability.'
   },
   svj: {
     title: 'Active aero',
@@ -56,18 +46,14 @@ export const profiles: Record<string, Profile> = {
     metric: '8,500',
     caption: 'rpm at peak power',
     detail: 'Four wheels steer',
-    engineering: 'A second steering system turns the wheels at the rear. It works with the all-wheel drive system, which varies the torque sent to each axle as grip changes.',
-    tailHeight: 38,
-    tailOffset: 19
+    engineering: 'A second steering system turns the wheels at the rear. It works with the all-wheel drive system, which varies the torque sent to each axle as grip changes.'
   },
-  mclaren: {
+  '765lt': {
     title: 'Less to carry',
-    overview: 'McLaren took 30 kg out of the 720S formula. A shorter final drive puts more of the twin-turbo V8’s torque through the rear wheels.',
-    metric: '15%',
-    caption: 'shorter final drive',
-    detail: 'A wider stance',
-    engineering: 'The front wheels sit 6 mm farther apart than on the 720S. Twin-valve dampers and a quicker steering rack complete the front-end changes.',
-    tailHeight: 39,
-    tailOffset: 17
+    overview: 'McLaren cut 80 kg from the 720S. Carbon fibre extends from the longer front splitter to the active rear wing. Four titanium exhaust outlets sit high above the diffuser.',
+    metric: '80 kg',
+    caption: 'lighter than the 720S',
+    detail: 'Forged wheels',
+    engineering: 'Ten slim spokes connect each hub to the rim. Forged wheels and titanium wheel bolts help the suspension respond to changes in the road surface.'
   }
 }

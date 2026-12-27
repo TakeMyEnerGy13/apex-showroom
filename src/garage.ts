@@ -1,5 +1,5 @@
 import { cars, type Car } from './cars'
-import { artwork } from './stage'
+import type { Studio } from './studio'
 
 function enableFullscreen() {
   const button = document.querySelector<HTMLButtonElement>('.view-mode')!
@@ -30,9 +30,7 @@ function bay(car: Car, index: number) {
   button.setAttribute('aria-label', 'Select ' + car.maker + ' ' + car.name)
   button.innerHTML = `
     <span class="hangar"></span>
-    <span class="parked">
-      <img src="${artwork(car).vehicle}" draggable="false" alt="" width="1983" height="793">
-    </span>
+    <span class="parked" aria-hidden="true"></span>
     <span class="bay-label">
       <span class="bay-make">${car.maker}</span>
       <strong>${car.name}</strong>
@@ -40,18 +38,21 @@ function bay(car: Car, index: number) {
   return button
 }
 
-export function createGarage(current: () => number, select: (index: number) => void) {
+export function createGarage(current: () => number, select: (index: number) => void, studio: Studio | null) {
   enableFullscreen()
   const dialog = document.querySelector<HTMLDialogElement>('.garage')!
   const bays = dialog.querySelector('.bays')!
   const openButton = document.querySelector<HTMLButtonElement>('.garage-toggle')!
   const closeButton = dialog.querySelector<HTMLButtonElement>('.garage-bar button')!
   const slots: HTMLButtonElement[] = []
-  function open(arrival = false) {
-    dialog.classList.toggle('arrival', arrival)
+  function open() {
     if (!slots.length) {
       cars.forEach((car, index) => {
         const button = bay(car, index)
+        button.addEventListener('pointerenter', () => studio?.parking.turn(index))
+        button.addEventListener('pointerleave', () => studio?.parking.turn(-1))
+        button.addEventListener('focus', () => studio?.parking.turn(index))
+        button.addEventListener('blur', () => studio?.parking.turn(-1))
         button.addEventListener('click', () => {
           dialog.close()
           select(index)
@@ -63,11 +64,16 @@ export function createGarage(current: () => number, select: (index: number) => v
     const selected = current()
     slots.forEach((button, i) => button.setAttribute('aria-current', String(i === selected)))
     dialog.showModal()
+    studio?.park(dialog, slots)
     slots[selected].focus()
   }
-  openButton.addEventListener('click', () => open())
+  openButton.addEventListener('click', open)
   closeButton.addEventListener('click', () => dialog.close())
-  dialog.addEventListener('close', () => openButton.focus({ preventScroll: true }))
+  dialog.addEventListener('scroll', () => studio?.parking.invalidate())
+  dialog.addEventListener('close', () => {
+    studio?.leave()
+    openButton.focus({ preventScroll: true })
+  })
   dialog.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey) return
     const columns = Math.round(bays.clientWidth / slots[0].offsetWidth)
