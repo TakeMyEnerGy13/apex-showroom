@@ -5,7 +5,8 @@ Goal — an independent, full-screen car showroom for desktop and mobile in a de
 - [x] Inspect the host project, isolate the new repository and set verification scope.
 - [x] Check the opening sequence frame by frame and plan the layout and motion.
 - [x] Produce local artwork, check model specifications and prepare optimized assets.
-- [ ] Build the scene transitions, navigation and model exploration.
+- [x] Build the scene transitions, navigation and model exploration.
+- [x] Check the three tour stops and improve frame times by drawing the lettering texture and shadows once.
 - [ ] Test motion, keyboard, touch, loading, reduced motion and responsive layouts in a browser. Refine against the reference.
 - [ ] Run type and behavior checks, verify the diff, commit, push and open a PR without merging or deploying.
 

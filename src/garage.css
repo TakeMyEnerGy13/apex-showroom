@@ -1,0 +1,153 @@
+.garage {
+  position: fixed;
+  inset: 0;
+  background: #070808;
+  color: #fcfcfa;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  overscroll-behavior: contain;
+  user-select: none;
+}
+.garage::backdrop { background: #070808 }
+.garage-bar {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  height: clamp(66px, 12dvh, 136px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: env(safe-area-inset-top) 4vw 0;
+  background: #070808;
+}
+.garage-bar h2 {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(24px, 2.45vw, 46px);
+  letter-spacing: -.05em;
+  transform-origin: left center;
+  transform: scaleX(1.09);
+}
+.garage-bar button { display: grid; place-items: center; width: 48px; height: 48px; margin-right: -12px }
+.garage-bar svg { width: 24px }
+.bays {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  height: calc(100dvh - clamp(66px, 12dvh, 136px));
+  min-height: 490px;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.bay {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  container-type: size;
+  background: #070808;
+}
+.bay:focus-visible { outline-offset: -3px }
+.hangar, .hangar::before, .hangar::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+.hangar {
+  background: url('/studios/pit.webp') center top / 100% 92% no-repeat;
+  opacity: .46;
+  mask-image: linear-gradient(transparent, black 7% 60%, transparent 93%);
+}
+.hangar::after {
+  background: linear-gradient(90deg, #070808, transparent 20% 80%, #070808);
+}
+.hangar::before {
+  background: radial-gradient(ellipse at 50% 65%, var(--color), transparent 66%);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+.parked {
+  position: absolute;
+  width: min(81cqw, 108cqh);
+  bottom: 30%;
+  left: 50%;
+  translate: -50% 0;
+}
+.parked::before {
+  content: "";
+  position: absolute;
+  width: 106%;
+  height: 27%;
+  bottom: -3%;
+  left: -3%;
+  background: radial-gradient(ellipse, black 42%, transparent 71%);
+  transform: rotate(2deg);
+}
+.parked img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  filter: brightness(.83);
+}
+.bay-label {
+  position: absolute;
+  inset: 72% 0 0;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: .32em;
+}
+.bay-make {
+  font-size: clamp(11px, 3.2cqh, 17px);
+  font-weight: 600;
+  color: #b2b4ba;
+}
+.bay strong {
+  font-size: min(5.1cqw, 6.4cqh);
+  line-height: 1.15;
+  letter-spacing: -.04em;
+  font-weight: 800;
+  transform: scaleX(1.07);
+}
+.bay[aria-current="true"] .bay-label::after {
+  content: "";
+  width: 3em;
+  height: 2px;
+  margin-top: .5em;
+  background: var(--color);
+  box-shadow: 0 0 12px var(--color);
+}
+.bay:is(:hover, :focus-visible, [aria-current="true"]) .hangar { opacity: 1 }
+.bay:is(:hover, :focus-visible, [aria-current="true"]) .hangar::before { opacity: .22 }
+.bay:is(:hover, :focus-visible, [aria-current="true"]) img { filter: brightness(1.07) }
+@media (max-aspect-ratio: 11/10) {
+  .bays { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr); min-height: 540px }
+  .bay strong { font-size: min(7.7cqw, 6.8cqh) }
+  .bay-label { top: 68%; gap: .2em }
+  .parked { width: min(96cqw, 98cqh); bottom: 35% }
+  .hangar { background-size: 130% 83% }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .garage {
+    transition: opacity .32s ease, display .32s allow-discrete, overlay .32s allow-discrete;
+    opacity: 0;
+  }
+  .garage[open] { opacity: 1 }
+  @starting-style { .garage[open] { opacity: 0 } }
+  .garage::backdrop {
+    transition: opacity .32s ease, display .32s allow-discrete, overlay .32s allow-discrete;
+    opacity: 0;
+  }
+  .garage[open]::backdrop { opacity: 1 }
+  @starting-style { .garage[open]::backdrop { opacity: 0 } }
+  .garage[open] .bay { animation: park .62s cubic-bezier(.15, .76, .2, 1) calc(.06s * var(--order)) both }
+  .parked, .hangar, .hangar::before, .parked img, .garage-bar svg { transition: .45s cubic-bezier(.16, .86, .32, 1) }
+  .bay:hover .parked, .bay:focus-visible .parked { transform: scale(1.07) }
+  .garage-bar button:hover svg { transform: rotate(90deg) }
+  @keyframes park {
+    from { opacity: 0; transform: translateY(3%) scale(.98) }
+  }
+}

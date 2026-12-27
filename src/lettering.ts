@@ -29,6 +29,15 @@ const glyphs: Record<string, [number, string]> = {
   mg: [123, 'M37 0H123V25H40Q30 25 30 35V65Q30 75 40 75H94V62H57V40H123V100H37Q0 100 0 68V32Q0 0 37 0Z']
 }
 
+const grain = document.createElement('canvas')
+grain.width = 512
+grain.height = 1
+const stripe = grain.getContext('2d')!
+for (let x = 0; x < grain.width; x++) {
+  stripe.fillStyle = x % 2 ? '#0707070a' : '#ffffff0a'
+  stripe.fillRect(x, 0, .4 + .4 * Math.sin(x * 5), 1)
+}
+
 function bevel(context: CanvasRenderingContext2D, width: number, path: Path2D, metal: string[], position: number) {
   function gradient(colors: string[], x: number, y: number, height: number) {
     const paint = context.createLinearGradient(0, y, x, height)
@@ -42,11 +51,10 @@ function bevel(context: CanvasRenderingContext2D, width: number, path: Path2D, m
   context.fillStyle = side
   context.lineWidth = 0.8
   context.strokeStyle = side
-  for (let layer = 16; layer > 0; layer--) {
+  for (let layer = 4; layer > 0; layer--) {
     context.save()
-    context.translate(-position * layer * 0.39, layer * 0.16)
+    context.translate(-position * layer * 1.56, layer * 0.64)
     context.fill(path, 'evenodd')
-    context.stroke(path)
     context.restore()
   }
 
@@ -68,10 +76,7 @@ function bevel(context: CanvasRenderingContext2D, width: number, path: Path2D, m
   context.fillRect(-2, -2, width + 4, 110)
   context.fillStyle = gradient(['#0003', '#0000', '#ffffff13', '#0001', '#fff0', '#0003'], width, 0, 4)
   context.fillRect(-2, -2, width + 4, 110)
-  for (let i = 0; i < width * 5; i++) {
-    context.fillStyle = i % 2 ? '#07070709' : '#ffffff09'
-    context.fillRect(i / 5, 0, 0.08 + 0.085 * Math.sin(i * 5), 102)
-  }
+  context.drawImage(grain, 0, 0, width, 102)
   context.restore()
 }
 
@@ -94,18 +99,34 @@ export function lettering(car: Car) {
     const [advance, shape] = glyphs[token]
     const canvas = document.createElement('canvas')
     canvas.width = (advance + 26 + slant) * resolution
-    canvas.height = 110 * resolution
+    canvas.height = 130 * resolution
     canvas.style.left = (left - 13) / (width + slant) * 100 + '%'
     canvas.style.width = (advance + 26 + slant) / (width + slant) * 100 + '%'
-    const ctx = canvas.getContext('2d')!
+    const ctx = canvas.getContext('2d', { willReadFrequently: true })!
     ctx.scale(resolution, resolution)
-    ctx.transform(1, 0, -slant / 100, 1, 13 + slant, 4)
-    bevel(ctx, advance, new Path2D(shape), car.metal, (left + advance / 2) / width * 2 - 1)
+    ctx.transform(1, 0, -slant / 100, 1, 13 + slant, 12)
+    const path = new Path2D(shape)
+    bevel(ctx, advance, path, car.metal, (left + advance / 2) / width * 2 - 1)
     sign.append(canvas)
     const mirror = canvas.cloneNode() as HTMLCanvasElement
     mirror.width = Math.round(canvas.width / 3)
     mirror.height = Math.round(canvas.height / 3)
-    mirror.getContext('2d')!.drawImage(canvas, 0, 0, mirror.width, mirror.height)
+    const echo = mirror.getContext('2d', { willReadFrequently: true })!
+    echo.filter = 'blur(1px)'
+    echo.drawImage(canvas, 0, 0, mirror.width, mirror.height)
+    echo.filter = 'none'
+    echo.globalCompositeOperation = 'destination-in'
+    const fade = echo.createLinearGradient(0, 0, 0, mirror.height)
+    fade.addColorStop(.31, '#0000')
+    fade.addColorStop(1, '#000')
+    echo.fillStyle = fade
+    echo.fillRect(0, 0, mirror.width, mirror.height)
+    ctx.globalCompositeOperation = 'destination-over'
+    ctx.fillStyle = '#0c0d0e'
+    ctx.shadowColor = car.light ? '#24170855' : '#000c'
+    ctx.shadowOffsetY = 3.6 * resolution
+    ctx.shadowBlur = 5 * resolution
+    ctx.fill(path, 'evenodd')
     reflection.append(mirror)
     left += advance + gap
   }

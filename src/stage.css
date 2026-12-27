@@ -38,7 +38,8 @@ main {
   --billboard: min(83vw, 169dvh);
   --paper: #fcfcfa;
   --ink: #17191c;
-  position: relative;
+  position: fixed;
+  inset: 0;
   height: 100vh;
   height: 100dvh;
   min-height: 300px;
@@ -56,7 +57,7 @@ main.light { color: var(--ink) }
 }
 
 #stage {
-  touch-action: pinch-zoom;
+  touch-action: pan-y pinch-zoom;
   cursor: grab;
 }
 
@@ -173,20 +174,14 @@ main.light { color: var(--ink) }
   height: var(--sign-height);
   bottom: var(--gap);
 }
-.letters {
-  filter: drop-shadow(0 1.6dvh 1.5dvh #000b);
-}
-.day .letters { filter: drop-shadow(0 1dvh 1.2dvh #25190445) }
 .echo {
   top: var(--horizon);
   bottom: 0;
   transform: scaleY(-1);
   opacity: .27;
-  filter: blur(2px);
-  mask-image: linear-gradient(0deg, #000, #0000 71%);
 }
 .day .echo { opacity: .17 }
-.sculpture canvas { position: absolute; top: 0; height: 100% }
+.sculpture canvas { position: absolute; top: -7.273%; height: 118.182% }
 .badge {
   position: absolute;
   bottom: calc(100% - var(--horizon) + var(--gap) + var(--sign-height) + 2.1dvh);
@@ -316,6 +311,7 @@ nav button {
   font-weight: 700;
 }
 .view-mode svg { width: 23px }
+.view-mode:not(.expanded) path + path, .view-mode.expanded path:first-child { display: none }
 .garage-toggle svg { width: 16px }
 .arrows { top: 46%; transform: translateY(-50%) }
 .arrows button {
@@ -410,6 +406,25 @@ h1 {
 .light .knob { background: var(--ink) }
 .gate .engaged { color: var(--ink); text-shadow: none }
 .light .gate .engaged { color: var(--paper) }
+.failure {
+  position: absolute;
+  left: 50%;
+  top: 10%;
+  translate: -50% 0;
+  width: max-content;
+  max-width: 90vw;
+  background: #17191c;
+  color: #fff;
+  font-size: 14px;
+  padding: 6px 20px;
+  z-index: 10;
+}
+.failure button {
+  min-height: 44px;
+  margin-left: 1em;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
 
 @media (prefers-reduced-motion: no-preference) {
   nav svg, .arrows svg, .gate button { transition: transform .3s ease }
@@ -469,7 +484,7 @@ h1 {
 }
 @media (max-height: 600px) and (orientation: landscape) {
   main { --car: min(51vw, 87dvh); --tire-line: 76%; --margin: 3.5vw }
-  .dashboard { bottom: 2.5dvh }
+  .dashboard { bottom: 4dvh }
   .make { font-size: 11px }
   .engine { display: none }
   h1 { font-size: 3vw }
@@ -481,4 +496,9 @@ h1 {
   .specs div { gap: 2px }
   .gate { --slot: min(5vw, 8.5dvh) }
   .badge { height: 8dvh }
+}
+@media (max-width: 720px) {
+  nav { gap: 8px }
+  nav button { gap: 8px; font-size: 13px }
+  .garage-toggle svg { width: 14px }
 }

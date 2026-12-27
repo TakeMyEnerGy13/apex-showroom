@@ -112,15 +112,16 @@ export function createScene(car: Car) {
   const wall = get('.room')
   const studio = new Image()
   studio.src = assets.room
-  const ready = Promise.all([photo.decode(), studio.decode()]).catch(() => undefined)
+  const ready = Promise.all([photo.decode(), studio.decode()]).then(() => true, () => false)
+  const flash = (intensity: number) => lamps.style.setProperty('--flash', String(intensity))
   return {
-    scene, vehicle, wall, floor: get('.floor'), badge, ready,
+    scene, vehicle, wall, floor: get('.floor'), badge, ready, flash, lamps,
     drive(x: number) {
       const scale = 1 + x * 0.24
       vehicle.style.transform = `translate3d(${x * 100}vw, ${x * 6}vh, 0) scale(${scale})`
       wheels.style.opacity = String(Math.min(1, Math.abs(x) * 22))
       for (const rotor of rotors) rotor.style.transform = `rotate(${x * 21}rad)`
-      lamps.style.setProperty('--flash', String(Math.max(0, 1 - Math.abs(Math.abs(x) - 0.09) * 10)))
+      flash(Math.max(0, 1 - Math.abs(Math.abs(x) - 0.1) * 10))
     },
     lift(amount: number, direction: number) {
       glyphs.forEach((g, index) => {

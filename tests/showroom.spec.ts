@@ -77,3 +77,17 @@ test('dragging the shifter between slots selects the released gear', async ({ pa
   await drag('750S', 'Next car')
   await selected(page, '750S')
 })
+
+test('a failed download keeps the last car on screen and lets you retry', async ({ page }) => {
+  await page.route('**/cars/gtb.webp', route => route.abort())
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Next car' }).click()
+  const retry = page.getByRole('button', { name: 'Retry' })
+  await expect(retry).toBeVisible()
+  await selected(page, 'Chiron Pur Sport')
+  await page.unroute('**/cars/gtb.webp')
+  await retry.click()
+  await selected(page, '296 GTB')
+  await expect(retry).toBeHidden()
+})

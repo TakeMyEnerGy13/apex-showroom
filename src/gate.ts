@@ -19,6 +19,7 @@ export function createGate(select: (index: number) => void) {
   })
   let drag: { id: number, x: number, y: number, moved: boolean } | null = null
   let selected = 0
+  let slotIndex = 0
 
   function place(x: number, y: number) {
     knob.style.left = x * 100 + '%'
@@ -29,6 +30,7 @@ export function createGate(select: (index: number) => void) {
   }
 
   function point(index: number) {
+    slotIndex = index
     place(column(index), row(index))
   }
 
@@ -70,8 +72,16 @@ export function createGate(select: (index: number) => void) {
       selected = index
       buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)))
     },
+    restore() {
+      point(selected)
+    },
     move(from: number, to: number, time: number) {
-      if (drag?.moved) return
+      if (drag?.moved || slotIndex === to) return
+      if (time >= .53) {
+        point(to)
+        return
+      }
+      slotIndex = -1
       const x = mix(column(from), column(to), smooth(range(time, .16, .37)))
       const y = time < .25 ? mix(row(from), .5, smooth(range(time, 0, .16))) : mix(.5, row(to), smooth(range(time, .37, .53)))
       place(x, y)

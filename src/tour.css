@@ -1,0 +1,226 @@
+html { scroll-snap-type: y mandatory; scrollbar-width: none }
+html:has(.garage[open]) { overflow: hidden }
+.stops > div { height: 100dvh; scroll-snap-align: start; scroll-snap-stop: always }
+.overline {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.4vw, 28px);
+}
+.explore {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
+  font-size: clamp(12px, .99vw, 18px);
+  font-weight: 650;
+}
+.explore::after { content: ""; position: absolute; inset: -14px -8px }
+.explore svg { width: 1em }
+.explore::before {
+  content: "";
+  position: absolute;
+  height: 85%;
+  width: 1px;
+  opacity: .4;
+  right: calc(100% + clamp(7px, .7vw, 14px));
+  background: currentColor;
+}
+.tunnel, .runway, .portals, .exposure, .tour, .vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.tunnel { z-index: 4; background: #070808 }
+.runway {
+  background: url('/studios/tunnel.webp') center center / 100% 100% no-repeat;
+  transform-origin: 50% 68%;
+}
+.portals { transform-origin: 50% 68%; opacity: 0 }
+.portal {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(white 21%, #fffd 70%, #fff0);
+  clip-path: polygon(13% 100%, 13% 31%, 27% 7%, 73% 7%, 87% 31%, 87% 100%, 86.3% 100%, 86.3% 31.6%, 72.7% 8.2%, 27.3% 8.2%, 13.7% 31.6%, 13.7% 100%);
+  transform-origin: 50% 68%;
+}
+.exposure {
+  z-index: 7;
+  background: linear-gradient(105deg, #21181b, #040608 39%, #2f3337 45%, #e8f0f3 50%, #303337 55%, #06070a 60%, #110707);
+  background-size: 250% 100%;
+}
+.rear {
+  position: absolute;
+  z-index: 5;
+  width: min(47vw, 86dvh);
+  aspect-ratio: 1672 / 941;
+  left: 50%;
+  bottom: 20%;
+  translate: -50% 0;
+  transform-origin: center 98%;
+  pointer-events: none;
+}
+.rear img { width: 100% }
+.tail { position: relative; z-index: 1 }
+.rear::before, .rear::after {
+  content: "";
+  position: absolute;
+  inset: 80% -20% -23%;
+}
+.rear::before {
+  background: radial-gradient(ellipse at 50% 37%, black 35%, transparent 64%);
+}
+.rear::after {
+  background: radial-gradient(ellipse, #fd180f52, transparent 70%);
+  top: 98%;
+  z-index: 0;
+}
+.tail-echo {
+  position: absolute;
+  top: 94%;
+  transform: scaleY(-.83);
+  transform-origin: center;
+  opacity: .35;
+  filter: blur(4px);
+  mask-image: linear-gradient(to top, black, transparent 76%);
+}
+.brakes {
+  position: absolute;
+  z-index: 2;
+  width: 100%;
+  height: 45%;
+  top: var(--tail-height);
+  translate: 0 -50%;
+  background:
+    radial-gradient(ellipse 32% 53% at var(--offset) 50%, #ff0c0044, #ff130016 45%, transparent 80%),
+    radial-gradient(ellipse 32% 53% at calc(100% - var(--offset)) 50%, #ff0c0044, #ff130016 45%, transparent 80%);
+  mix-blend-mode: screen;
+}
+.tour { z-index: 6; color: var(--paper); --gutter: max(5.5vw, var(--margin)) }
+.touring #stage { cursor: auto }
+.touring header { color: var(--paper); text-shadow: 0 1px 5px #000b }
+.touring .wordmark, .touring header button { filter: drop-shadow(0 1px 4px #0008) }
+.vignette {
+  background: linear-gradient(0deg, #030507f0, #03040800 26%, #05060800 80%, #040509ca);
+}
+.tour::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: var(--shade);
+  background: linear-gradient(90deg, #030406fa 2%, #040508e0 21%, transparent 61%);
+}
+.tour.detail::before { transform: scaleX(-1) }
+.copy {
+  width: min(34vw, 63dvh);
+  position: absolute;
+  top: 48%;
+  left: var(--gutter);
+  translate: 0 -50%;
+  text-shadow: 0 1px 16px #0008;
+}
+.detail .copy { left: auto; right: var(--gutter) }
+.caption, .metric {
+  display: flex;
+  gap: 1em;
+  align-items: center;
+}
+.caption {
+  font-size: clamp(11px, 1.1vw, 18px);
+  font-weight: 700;
+}
+.caption::before { content: ""; height: 2px; width: 2.4em; background: var(--signal) }
+.copy h2 {
+  font-size: min(5.4vw, 10.1dvh);
+  line-height: 1;
+  letter-spacing: -.066em;
+  margin: .32em 0;
+  font-weight: 800;
+  text-wrap: balance;
+  transform: scaleX(1.05);
+  transform-origin: left center;
+}
+.copy p {
+  color: #e5e5e7;
+  font-size: clamp(14px, min(1.24vw, 2.4dvh), 24px);
+  font-weight: 500;
+  line-height: 1.65;
+  max-width: 37ch;
+  text-wrap: pretty;
+}
+.metric { margin-top: clamp(18px, 4dvh, 58px); gap: .75em; font-weight: 600 }
+.metric strong {
+  font-weight: 800;
+  font-size: clamp(23px, 2.5vw, 46px);
+  line-height: 1;
+  letter-spacing: -.05em;
+  color: var(--signal);
+}
+.metric span { font-size: clamp(12px, 1vw, 18px) }
+.detail .metric { display: none }
+.tour-rail {
+  position: absolute;
+  bottom: max(4dvh, env(safe-area-inset-bottom));
+  left: max(var(--margin), env(safe-area-inset-left));
+  right: max(var(--margin), env(safe-area-inset-right));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.tour-rail button {
+  pointer-events: auto;
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  gap: .7em;
+  text-shadow: 0 1px 6px #0009;
+  font-size: clamp(13px, 1.1vw, 20px);
+}
+.leave svg { width: 1.3em }
+.advance svg { width: clamp(52px, 5vw, 84px) }
+.progress { stroke: var(--signal); stroke-width: 3 }
+.destination .advance path { transform-origin: 34px 34px; transform: rotate(-90deg) }
+.destination .copy { display: none }
+@media (prefers-reduced-motion: no-preference) {
+  .explore svg, .leave svg, .advance svg { transition: transform .24s ease }
+  .explore:hover svg { transform: translateY(3px) }
+  .leave:hover svg { transform: translateY(-4px) }
+  .advance:hover svg { transform: scale(1.09) }
+}
+@media (max-aspect-ratio: 1/1) {
+  .runway, .portals { left: -38%; right: -38%; top: 5%; bottom: 8% }
+  .runway { mask-image: linear-gradient(transparent, black 29% 92%, transparent) }
+  .rear { width: min(87vw, 70dvh); bottom: 23% }
+  .tour { --gutter: 6vw }
+  .copy, .detail .copy {
+    top: 13.5%;
+    left: var(--gutter);
+    right: auto;
+    translate: 0 0;
+    width: 88vw;
+  }
+  .detail .copy { top: auto; bottom: 16% }
+  .copy p { max-width: 48ch; font-size: clamp(13px, min(3.9vw, 1.95dvh), 19px); line-height: 1.5 }
+  .copy h2 { font-size: min(8.7vw, 5.2dvh); margin: .29em 0 }
+  .metric { margin-top: 2dvh; gap: .6em }
+  .tour::before { background: linear-gradient(#030406 6%, #040508ed 35%, transparent 58%) }
+  .tour.detail::before { transform: scaleY(-1) }
+  .tour-rail { bottom: max(3dvh, env(safe-area-inset-bottom)) }
+  .tour-rail button { font-size: 12px; gap: .4em }
+  .advance svg { width: 46px }
+  .destination .advance { flex-direction: row-reverse }
+}
+@media (max-aspect-ratio: 4/5), (max-width: 720px) and (orientation: portrait) {
+  .overline { justify-content: center; gap: 22px }
+  .explore::before { right: calc(100% + 11px) }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .explore { font-size: 11px }
+  .copy { top: 48%; width: 40vw }
+  .copy h2 { font-size: min(4.8vw, 8dvh); margin: .24em 0 }
+  .copy p { font-size: clamp(11px, 1.63vw, 14px); line-height: 1.43 }
+  .caption, .metric span, .tour-rail button { font-size: 11px }
+  .metric { margin-top: 2.4dvh }
+  .metric strong { font-size: 20px }
+  .tour-rail { bottom: 1.2dvh }
+  .advance svg { width: 41px }
+}
