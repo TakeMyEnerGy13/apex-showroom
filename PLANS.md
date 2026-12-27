@@ -4,7 +4,7 @@ Goal — an independent, full-screen car showroom for desktop and mobile in a de
 
 - [x] Inspect the host project, isolate the new repository and set verification scope.
 - [x] Check the opening sequence frame by frame and plan the layout and motion.
-- [ ] Produce local artwork, check model specifications and prepare optimized assets.
+- [x] Produce local artwork, check model specifications and prepare optimized assets.
 - [ ] Build the scene transitions, navigation and model exploration.
 - [ ] Test motion, keyboard, touch, loading, reduced motion and responsive layouts in a browser. Refine against the reference.
 - [ ] Run type and behavior checks, verify the diff, commit, push and open a PR without merging or deploying.
@@ -14,7 +14,7 @@ Goal — an independent, full-screen car showroom for desktop and mobile in a de
 The hero is a studio photograph with an interactive stage. A stationary dashboard frames six cars. Keep the vehicle, its shadow, the wall lettering and its reflection on separate planes. Moving the car should reveal solid letters behind the roofline. An illuminated seam travels across the floor to join different studios.
 
 ```text
- APEX                                    Sound   Garage
+ APEX                               Fullscreen   Garage
                      maker emblem
       C      H      I      R      O      N
   ‹             three-quarter car                    ›
