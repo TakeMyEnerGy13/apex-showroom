@@ -24,6 +24,7 @@ export function createTour(controls: Controls) {
   const copy = get('.copy')
   const camera = createCamera()
   const stops = get('.stops')
+  tour.inert = true
   const maxScroll = () => stops.offsetHeight - innerHeight
   let distance = maxScroll()
   const readScroll = () => clamp(scrollY / distance) * 3
@@ -158,6 +159,23 @@ export function createTour(controls: Controls) {
   explore.addEventListener('click', () => go(1))
   back.addEventListener('click', () => go(0))
   advance.addEventListener('click', next)
+  let wheelTime = 0
+  let wheelDistance = 0
+  let stepped = false
+  main.addEventListener('wheel', event => {
+    if (event.ctrlKey || event.shiftKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return
+    event.preventDefault()
+    if (event.timeStamp - wheelTime > 170 || wheelDistance * event.deltaY < 0) {
+      stepped = false
+      wheelDistance = 0
+    }
+    wheelTime = event.timeStamp
+    wheelDistance += event.deltaY * (event.deltaMode === 0 ? 1 : 40)
+    if (stepped || Math.abs(wheelDistance) < 38) return
+    stepped = true
+    if (wheelDistance > 0) next()
+    else go(Math.round(goal) - 1)
+  }, { passive: false })
   window.addEventListener('scroll', sync, { passive: true })
   window.addEventListener('resize', () => {
     distance = maxScroll()

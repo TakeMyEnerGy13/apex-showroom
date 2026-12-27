@@ -25,7 +25,7 @@ const tour = createTour({
   scene: () => active,
   index: () => current,
   shifting: () => shifting,
-  showGarage: garage.open
+  showGarage: () => garage.open(true)
 })
 
 function readout(index: number) {

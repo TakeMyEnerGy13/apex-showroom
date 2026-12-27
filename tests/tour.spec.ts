@@ -27,6 +27,7 @@ test('the three camera stops work in reduced motion and connect to the garage', 
   await page.getByRole('button', { name: 'Drive to garage' }).click()
   const garage = page.getByRole('dialog', { name: 'Garage' })
   await expect(garage).toBeVisible()
+  await expect(page.locator('.bodywork')).toBeHidden()
   await garage.getByRole('button', { name: /Select McLaren/ }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('750S')
   await expect(page.getByRole('button', { name: 'Next car' })).toBeVisible()
@@ -52,6 +53,16 @@ test('each car has its own rear view, including on a phone', async ({ page }) =>
     await expect(page.getByRole('button', { name: 'Previous car' })).toBeVisible()
   }
   expect(views.size).toEqual(6)
+})
+
+test('one wheel notch opens the tour and the reverse notch returns to the showroom', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('.bodywork').evaluate((image: HTMLImageElement) => image.decode())
+  await page.mouse.wheel(0, 100)
+  await expect(page.getByRole('heading', { name: /Built for corners/i })).toBeVisible()
+  await page.mouse.wheel(0, -100)
+  await expect(page.getByRole('button', { name: 'Next car' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Chiron Pur Sport')
 })
 
 test('the first tunnel stop keeps the car nose, roof and all text inside the frame', async ({ page }) => {

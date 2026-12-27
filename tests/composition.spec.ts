@@ -34,7 +34,7 @@ test('instruments stay clear of tires and each other at different aspect ratios'
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   await page.evaluate(() => document.fonts.ready)
-  const screens = [[320, 568], [390, 844], [768, 1024], [980, 1024], [1024, 768], [568, 320], [844, 390], [1366, 768], [2560, 1080]]
+  const screens = [[320, 480], [320, 568], [390, 844], [768, 1024], [980, 1024], [1024, 768], [568, 320], [844, 390], [804, 610], [852, 684], [1366, 768], [2560, 1080]]
   for (const [width, height] of screens) {
     await page.setViewportSize({ width, height })
     for (const gear of ['5', '1']) {

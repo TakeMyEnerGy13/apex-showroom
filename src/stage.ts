@@ -3,7 +3,7 @@ import { lettering } from './lettering'
 
 const photoWidth = 1983
 const photoHeight = 793
-const url = (file: string) => import.meta.env.BASE_URL + file
+const url = (file: string) => new URL(import.meta.env.BASE_URL + file, document.baseURI).href
 
 export function artwork(car: Car) {
   return {

@@ -14,6 +14,7 @@
   user-select: none;
 }
 .garage::backdrop { background: #070808 }
+body:has(.garage.arrival[open]) main { visibility: hidden }
 .garage-bar {
   position: sticky;
   z-index: 1;
@@ -129,6 +130,17 @@
   .bay-label { top: 68%; gap: .2em }
   .parked { width: min(96cqw, 98cqh); bottom: 35% }
   .hangar { background-size: 130% 83% }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .garage-bar { height: 48px }
+  .garage-bar h2 { font-size: 19px }
+  .bays { min-height: 270px; height: calc(100dvh - 48px) }
+  .bay-label { top: 66%; gap: 1px }
+  .bay-make { font-size: 10px }
+  .bay strong { font-size: clamp(12px, 7.3cqh, 17px) }
+  .parked { bottom: 34%; width: min(81cqw, 99cqh) }
+  .hangar { background-size: 100% 83% }
+  .bay[aria-current="true"] .bay-label::after { margin-top: 3px }
 }
 @media (prefers-reduced-motion: no-preference) {
   .garage {

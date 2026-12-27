@@ -47,7 +47,8 @@ export function createGarage(current: () => number, select: (index: number) => v
   const openButton = document.querySelector<HTMLButtonElement>('.garage-toggle')!
   const closeButton = dialog.querySelector<HTMLButtonElement>('.garage-bar button')!
   const slots: HTMLButtonElement[] = []
-  function open() {
+  function open(arrival = false) {
+    dialog.classList.toggle('arrival', arrival)
     if (!slots.length) {
       cars.forEach((car, index) => {
         const button = bay(car, index)
@@ -64,7 +65,7 @@ export function createGarage(current: () => number, select: (index: number) => v
     dialog.showModal()
     slots[selected].focus()
   }
-  openButton.addEventListener('click', open)
+  openButton.addEventListener('click', () => open())
   closeButton.addEventListener('click', () => dialog.close())
   dialog.addEventListener('close', () => openButton.focus({ preventScroll: true }))
   dialog.addEventListener('keydown', event => {

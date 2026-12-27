@@ -13,7 +13,9 @@ export function createGate(select: (index: number) => void) {
     button.textContent = String(index + 1)
     button.title = car.maker + ' ' + car.name
     button.setAttribute('aria-label', (index + 1) + '. ' + button.title)
-    button.addEventListener('click', () => select(index))
+    button.addEventListener('click', event => {
+      if (event.pointerType !== 'touch') select(index)
+    })
     gate.append(button)
     return button
   })
@@ -58,14 +60,16 @@ export function createGate(select: (index: number) => void) {
     if (drag?.id !== event.pointerId) return
     const moved = drag.moved
     drag = null
-    if (!moved) return
+    if (!moved && event.pointerType !== 'touch') return
     const index = slot(event)
     if (event.type === 'pointerup' && index !== -1) select(index)
     else point(selected)
   }
   window.addEventListener('pointerup', release)
   window.addEventListener('pointercancel', release)
-  gate.addEventListener('lostpointercapture', release)
+  gate.addEventListener('lostpointercapture', event => {
+    if (event.target === gate) release(event)
+  })
   point(0)
   return {
     mark(index: number) {
