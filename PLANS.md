@@ -2,6 +2,17 @@
 
 Goal — an independent, full-screen 3D car showroom for desktop and mobile in a dedicated GitHub repository. The [opening sequence](https://www.youtube.com/shorts/MXitpR24-uA) sets the visual and motion targets.
 
+## Performance pass
+
+- [x] Freeze the approved version at `f9831c9`. Verify the original production archive, preserve a source archive and work on a separate feature branch.
+- [x] Profile cold start, background requests, static frames, car changes, orbit, tunnel and garage. Count actual WebGL passes and measure time where supported.
+- [x] Reduce redundant rendering and loading. Keep the six GLBs, full model detail, image resolution, lighting, reflection, shadow quality and interaction paths.
+- [x] Compare the original and new builds in the same browser with matched camera positions, pixel checks and repeated measurements. Provide a local comparison and a reproducible procedure.
+- [x] Check small-screen scrolling against a fresh garage render and measure first-use tunnel frame times. Refresh cached pixels after scrolling and warm up the mirror shader.
+- [x] Measure Windows private working set and CPU time across independent Chrome profiles. Release temporary buffers after decoding, then repeat measurements. Skip model requests without WebGL 2.
+- [x] Re-run the comparison on the final production builds and verify the downloadable archive. Record frame timing on a second viewport and the software rendering path.
+- [x] Verify TypeScript, the production build and the browser suite. Use a separate performance branch for review against the preserved branch.
+
 ## Surface quality revision
 
 - [x] Reproduce the broken highlights on the blue AMG GT R. Compare the paint meshes, normals, reflections and silhouette of all six cars at matching angles.

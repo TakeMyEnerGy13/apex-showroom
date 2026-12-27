@@ -1,12 +1,14 @@
 import {
-  AdditiveBlending, CanvasTexture, Color, FrontSide, Group, Mesh, MeshPhysicalMaterial,
+  AdditiveBlending, type BufferGeometry, CanvasTexture, Color, FrontSide, Group, Mesh, MeshPhysicalMaterial,
   MeshStandardMaterial, Sprite, SpriteMaterial, Vector3
 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
+import { deinterleaveGeometry } from 'three/addons/utils/BufferGeometryUtils.js'
 import type { Car } from './cars'
 import { detail } from './detail'
 import { clamp } from './motion'
+import { batchWheels } from './wheels'
 
 const lamps: Record<string, [number, number, number]> = {
   chiron: [.625, .574, 1.839],
@@ -55,6 +57,8 @@ function flares(chassis: Group, id: string) {
     chassis.add(soft, line, stop)
   }
   return (amount: number, braking: number) => {
+    tail.visible = braking > 0
+    bloom.visible = streak.visible = amount > 0
     tail.opacity = braking
     bloom.opacity = amount
     streak.opacity = amount * .72
@@ -109,6 +113,7 @@ function prepare(root: Group, car: Car) {
     obj.receiveShadow = !['Paint', 'BlackPaint', 'Glass', 'Lens', 'RedLens', 'Lamp', 'Brake'].includes(base.name)
   })
 
+  batchWheels(root, materials)
   const chassis = root.getObjectByName('Chassis') as Group
   const illuminate = flares(chassis, car.id)
   const brakes = materials.get('Brake')!
@@ -149,15 +154,42 @@ export type Vehicle = ReturnType<typeof prepare>
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 const assets = new Map<string, Promise<Vehicle>>()
 
+function packGeometry(root: Group, input: ArrayBuffer[]) {
+  const originals = new Set<ArrayBufferLike>(input)
+  root.traverse(object => {
+    if (!(object instanceof Mesh)) return
+    const geometry: BufferGeometry = object.geometry
+    const { position, color } = geometry.attributes
+    if (!('isInterleavedBufferAttribute' in position)) return
+    for (const attr of Object.values(geometry.attributes)) originals.add(attr.array.buffer)
+    originals.add(geometry.index!.array.buffer)
+    deinterleaveGeometry(geometry)
+    if (color) geometry.setAttribute('color', color.clone())
+    geometry.setIndex(geometry.index!.clone())
+  })
+  for (const buffer of originals) {
+    if ('transfer' in buffer && typeof buffer.transfer === 'function') buffer.transfer(0)
+  }
+}
+
+async function readVehicle(car: Car) {
+  const response = await fetch(import.meta.env.BASE_URL + 'models/' + car.id + '.glb')
+  if (!response.ok) throw new Error('Model request failed for ' + car.id)
+  const file = await response.arrayBuffer()
+  const { scene, parser } = await loader.parseAsync(file, '')
+  const vehicle = prepare(scene, car)
+  const payload: ArrayBuffer = await parser.getDependency('buffer', 0)
+  packGeometry(scene, [file, payload])
+  return vehicle
+}
+
 export function loadVehicle(car: Car) {
   const cached = assets.get(car.id)
   if (cached) return cached
-  const pending = loader.loadAsync(import.meta.env.BASE_URL + 'models/' + car.id + '.glb')
-    .then(({ scene }) => prepare(scene, car))
-    .catch(error => {
-      assets.delete(car.id)
-      throw error
-    })
+  const pending = readVehicle(car).catch(error => {
+    assets.delete(car.id)
+    throw error
+  })
   assets.set(car.id, pending)
   return pending
 }

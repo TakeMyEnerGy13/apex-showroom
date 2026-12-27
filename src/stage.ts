@@ -13,6 +13,9 @@ export function artwork(car: Car) {
 
 export function createScene(car: Car) {
   const assets = artwork(car)
+  const studio = new Image()
+  studio.src = assets.room
+  const ready = Promise.all([loadVehicle(car), studio.decode()]).then(([vehicle]) => vehicle, () => null)
   const scene = document.createElement('div')
   scene.className = 'scene'
   scene.dataset.car = car.id
@@ -40,9 +43,6 @@ export function createScene(car: Car) {
   const mirrors = Array.from(reflection.querySelectorAll('canvas'))
   const badge = get('.badge')
   const wall = get('.room')
-  const studio = new Image()
-  studio.src = assets.room
-  const ready = Promise.all([loadVehicle(car), studio.decode()]).then(([vehicle]) => vehicle, () => null)
   return {
     scene, wall, floor: get('.floor'), ready,
     lift(amount: number, direction: number) {

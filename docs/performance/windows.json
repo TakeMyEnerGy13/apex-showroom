@@ -1,0 +1,290 @@
+[
+  {
+    "variant": "before",
+    "version": "159.0.8154.113",
+    "blank": {
+      "active": 7,
+      "matched": 7,
+      "privateResident": 121884672,
+      "privateCommit": 242819072,
+      "rendererResident": 41701376
+    },
+    "home": {
+      "active": 7,
+      "matched": 7,
+      "privateResident": 327282688,
+      "privateCommit": 661516288,
+      "rendererResident": 167768064
+    },
+    "garage": {
+      "active": 7,
+      "matched": 7,
+      "privateResident": 412344320,
+      "privateCommit": 895315968,
+      "rendererResident": 182841344
+    },
+    "back": {
+      "active": 7,
+      "matched": 7,
+      "privateResident": 417898496,
+      "privateCommit": 878125056,
+      "rendererResident": 185610240
+    },
+    "idle": {
+      "elapsedMs": 1504,
+      "cpuMs": 13,
+      "ended": 0
+    },
+    "orbit": {
+      "elapsedMs": 5922,
+      "cpuMs": 1393,
+      "ended": 0
+    },
+    "hover": {
+      "elapsedMs": 3281,
+      "cpuMs": 1212,
+      "ended": 0
+    },
+    "errors": []
+  },
+  {
+    "variant": "after",
+    "version": "159.0.8154.113",
+    "blank": {
+      "active": 7,
+      "matched": 7,
+      "privateResident": 127008768,
+      "privateCommit": 244686848,
+      "rendererResident": 47620096
+    },
+    "home": {
+      "active": 7,
+      "matched": 7,
+      "privateResident": 239407104,
+      "privateCommit": 578682880,
+      "rendererResident": 99786752
+    },
+    "garage": {
+      "active": 7,
+      "matched": 7,
+      "privateResident": 395390976,
+      "privateCommit": 884191232,
+      "rendererResident": 178233344
+    },
+    "back": {
+      "active": 7,
+      "matched": 7,
+      "privateResident": 400334848,
+      "privateCommit": 859148288,
+      "rendererResident": 179699712
+    },
+    "idle": {
+      "elapsedMs": 1512,
+      "cpuMs": 12,
+      "ended": 0
+    },
+    "orbit": {
+      "elapsedMs": 5935,
+      "cpuMs": 1119,
+      "ended": 0
+    },
+    "hover": {
+      "elapsedMs": 3251,
+      "cpuMs": 504,
+      "ended": 0
+    },
+    "errors": []
+  },
+  {
+    "variant": "after",
+    "version": "159.0.8154.113",
+    "blank": {
+      "active": 7,
+      "matched": 7,
+      "privateResident": 121663488,
+      "privateCommit": 240705536,
+      "rendererResident": 41766912
+    },
+    "home": {
+      "active": 7,
+      "matched": 7,
+      "privateResident": 233623552,
+      "privateCommit": 576421888,
+      "rendererResident": 92594176
+    },
+    "garage": {
+      "active": 7,
+      "matched": 7,
+      "privateResident": 385941504,
+      "privateCommit": 859406336,
+      "rendererResident": 168243200
+    },
+    "back": {
+      "active": 7,
+      "matched": 7,
+      "privateResident": 390811648,
+      "privateCommit": 844013568,
+      "rendererResident": 169918464
+    },
+    "idle": {
+      "elapsedMs": 1501,
+      "cpuMs": 12,
+      "ended": 0
+    },
+    "orbit": {
+      "elapsedMs": 5928,
+      "cpuMs": 1132,
+      "ended": 0
+    },
+    "hover": {
+      "elapsedMs": 3262,
+      "cpuMs": 521,
+      "ended": 0
+    },
+    "errors": []
+  },
+  {
+    "variant": "before",
+    "version": "159.0.8154.113",
+    "blank": {
+      "active": 7,
+      "matched": 7,
+      "privateResident": 124551168,
+      "privateCommit": 244068352,
+      "rendererResident": 44765184
+    },
+    "home": {
+      "active": 7,
+      "matched": 7,
+      "privateResident": 329248768,
+      "privateCommit": 659693568,
+      "rendererResident": 169459712
+    },
+    "garage": {
+      "active": 7,
+      "matched": 7,
+      "privateResident": 402661376,
+      "privateCommit": 885706752,
+      "rendererResident": 174436352
+    },
+    "back": {
+      "active": 7,
+      "matched": 7,
+      "privateResident": 418066432,
+      "privateCommit": 876793856,
+      "rendererResident": 187207680
+    },
+    "idle": {
+      "elapsedMs": 1504,
+      "cpuMs": 14,
+      "ended": 0
+    },
+    "orbit": {
+      "elapsedMs": 5927,
+      "cpuMs": 1413,
+      "ended": 0
+    },
+    "hover": {
+      "elapsedMs": 3295,
+      "cpuMs": 1188,
+      "ended": 0
+    },
+    "errors": []
+  },
+  {
+    "variant": "before",
+    "version": "159.0.8154.113",
+    "blank": {
+      "active": 7,
+      "matched": 7,
+      "privateResident": 121073664,
+      "privateCommit": 237953024,
+      "rendererResident": 41619456
+    },
+    "home": {
+      "active": 7,
+      "matched": 7,
+      "privateResident": 325758976,
+      "privateCommit": 652279808,
+      "rendererResident": 166768640
+    },
+    "garage": {
+      "active": 7,
+      "matched": 7,
+      "privateResident": 410406912,
+      "privateCommit": 893276160,
+      "rendererResident": 182145024
+    },
+    "back": {
+      "active": 7,
+      "matched": 7,
+      "privateResident": 415981568,
+      "privateCommit": 877158400,
+      "rendererResident": 185122816
+    },
+    "idle": {
+      "elapsedMs": 1503,
+      "cpuMs": 12,
+      "ended": 0
+    },
+    "orbit": {
+      "elapsedMs": 5924,
+      "cpuMs": 1518,
+      "ended": 0
+    },
+    "hover": {
+      "elapsedMs": 3287,
+      "cpuMs": 1196,
+      "ended": 0
+    },
+    "errors": []
+  },
+  {
+    "variant": "after",
+    "version": "159.0.8154.113",
+    "blank": {
+      "active": 7,
+      "matched": 7,
+      "privateResident": 120614912,
+      "privateCommit": 239673344,
+      "rendererResident": 40992768
+    },
+    "home": {
+      "active": 7,
+      "matched": 7,
+      "privateResident": 232370176,
+      "privateCommit": 573857792,
+      "rendererResident": 92594176
+    },
+    "garage": {
+      "active": 7,
+      "matched": 7,
+      "privateResident": 393699328,
+      "privateCommit": 885215232,
+      "rendererResident": 176455680
+    },
+    "back": {
+      "active": 7,
+      "matched": 7,
+      "privateResident": 402038784,
+      "privateCommit": 864178176,
+      "rendererResident": 182358016
+    },
+    "idle": {
+      "elapsedMs": 1502,
+      "cpuMs": 14,
+      "ended": 0
+    },
+    "orbit": {
+      "elapsedMs": 5930,
+      "cpuMs": 1139,
+      "ended": 0
+    },
+    "hover": {
+      "elapsedMs": 3285,
+      "cpuMs": 528,
+      "ended": 0
+    },
+    "errors": []
+  }
+]
