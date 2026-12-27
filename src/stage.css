@@ -82,6 +82,8 @@ main.light { color: var(--ink) }
   background-position: center bottom;
   transform-origin: center top;
 }
+[data-car="lada"] .wall { background-size: 100% var(--wall-scale) }
+[data-car="lada"] .floor { background-size: 100% var(--floor-scale) }
 .wall::before, .floor::before {
   content: "";
   position: absolute;
@@ -430,8 +432,6 @@ h1 {
   .wordmark { width: 94px }
   .scene .sculpture { --sign-height: min(24dvh, 40vw); --gap: 2dvh }
   [data-car="lada"] .sculpture { --sign-height: min(19dvh, 29vw); --gap: 6dvh }
-  [data-car="lada"] .wall { background-size: 100% var(--wall-scale) }
-  [data-car="lada"] .floor { background-size: 100% var(--floor-scale) }
   [data-car="sf90"] .sculpture, [data-car="gt3"] .sculpture, [data-car="amg"] .sculpture, [data-car="svj"] .sculpture {
     --sign-height: min(20dvh, 28vw);
     --gap: 4dvh;
