@@ -1,0 +1,23 @@
+{
+  "name": "apex-showroom",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build --base ./",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "playwright test",
+    "test:dist": "npm run build && node scripts/verify-build.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/three": "0.188.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  }
+}

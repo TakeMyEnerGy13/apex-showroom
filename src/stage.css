@@ -1,0 +1,480 @@
+@font-face {
+  font-family: Manrope;
+  src: url('/fonts/manrope.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+* { box-sizing: border-box }
+body, h1, p, dl, dd { margin: 0 }
+body {
+  background: #101114;
+  color: #fff;
+  font: 600 16px/1.35 Manrope, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+button {
+  background: none;
+  color: inherit;
+  font: inherit;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+button[hidden] { display: none }
+svg, img, canvas { display: block }
+img { -webkit-user-drag: none }
+main {
+  --margin: clamp(24px, 4vw, 110px);
+  --horizon: 65%;
+  --billboard: min(83vw, 169dvh);
+  --paper: #fcfcfa;
+  --ink: #17191c;
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 300px;
+  overflow: clip;
+  color: var(--paper);
+  isolation: isolate;
+  user-select: none;
+}
+
+main.light { color: var(--ink) }
+
+#stage, .scene, .room, .sculpture {
+  position: absolute;
+  inset: 0;
+}
+
+#stage {
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+
+#stage:active { cursor: grabbing }
+.scene { pointer-events: none }
+.room { z-index: 1; --base: #151518 }
+.day .room { --base: #ddd9d2 }
+.entering .room { z-index: 2 }
+.wall, .floor {
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  background-color: var(--base);
+  background-image: var(--studio);
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: max(100%, 108dvh) var(--wall-scale);
+}
+.wall { top: 0; height: var(--horizon) }
+.floor {
+  top: calc(var(--horizon) - 0.5px);
+  bottom: 0;
+  background-size: max(100%, 108dvh) var(--floor-scale);
+  background-position: center bottom;
+  transform-origin: center top;
+}
+.wall::before, .floor::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--glow);
+  background-size: 100% 100dvh;
+}
+.floor::before { background-position: center bottom }
+.room {
+  --glow:
+    linear-gradient(to bottom, #0003, transparent 22%, transparent 66%, #06070b12 78%, #040507ce),
+    radial-gradient(ellipse at 50% 49%, #0000 45%, #0305098c 100%);
+}
+.day .room {
+  --glow:
+    linear-gradient(to top, #f8f6f1c9, transparent 23%),
+    radial-gradient(ellipse at 50% 58%, #fff2 0%, #fff0 50%, #51372319);
+}
+[data-car="chiron"] .wall {
+  background-image: linear-gradient(90deg, #03030666, transparent 35% 65%, #03030666), var(--studio);
+}
+[data-car="sf90"] .room {
+  --glow: linear-gradient(to top, #fae9dded, transparent 29%), linear-gradient(118deg, #ffeade8c, #fff5e0bb);
+}
+[data-car="amg"] .room {
+  --glow: linear-gradient(to top, #d9e3ed, transparent 36%), linear-gradient(180deg, #d4dfeb9e, transparent 60%);
+}
+[data-car="chiron"] .lanes {
+  position: absolute;
+  inset: 0;
+}
+[data-car="chiron"] .lanes::before, [data-car="chiron"] .lanes::after {
+  content: "";
+  position: absolute;
+  width: 43%;
+  height: max(1px, .19dvh);
+  top: 21%;
+  left: 0;
+  background: linear-gradient(90deg, transparent 3%, #c3ecffb8 24%, white 70%, transparent);
+  box-shadow: 0 0 7px #c3eaff55;
+  transform: rotate(6deg);
+}
+[data-car="chiron"] .lanes::after {
+  right: 0;
+  left: auto;
+  transform: rotate(174deg);
+  top: 16%;
+}
+
+.entering .wall::after, .entering .floor::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: max(.24vw, 2px);
+  background: white;
+  opacity: var(--beam);
+  box-shadow: 0 0 8px 2px white, 0 0 18px 3px var(--tint), 0 0 44px 8px color-mix(in srgb, var(--tint) 48%, transparent);
+}
+.entering .floor::after { background: linear-gradient(white, #fffc, #fff5) }
+.reverse .wall::after, .reverse .floor::after { left: 0 }
+
+.sculpture {
+  --sign-height: min(37dvh, 23vw);
+  --gap: 2.4dvh;
+  width: var(--billboard);
+  margin: 0 auto;
+  z-index: 3;
+}
+
+[data-car="gt3"] .sculpture, [data-car="sf90"] .sculpture, [data-car="amg"] .sculpture {
+  --sign-height: min(27dvh, 16vw);
+  --gap: 9dvh;
+}
+[data-car="765lt"] .sculpture { --sign-height: min(34dvh, 22vw) }
+[data-car="svj"] .sculpture { --sign-height: min(30dvh, 16vw); --gap: 7dvh }
+
+.letters, .echo {
+  position: absolute;
+  inset: 0 -12% calc(100% - var(--horizon));
+  overflow: hidden;
+}
+.sign, .mirror-sign {
+  position: absolute;
+  width: 80.645%;
+  left: 9.677%;
+  height: var(--sign-height);
+  bottom: var(--gap);
+}
+.echo {
+  top: var(--horizon);
+  bottom: 0;
+  transform: scaleY(-1);
+  opacity: .27;
+}
+.day .echo { opacity: .17 }
+.sculpture canvas { position: absolute; top: -7.273%; height: 118.182% }
+.badge {
+  position: absolute;
+  bottom: calc(100% - var(--horizon) + var(--gap) + var(--sign-height) + 2.1dvh);
+  width: 100%;
+  height: clamp(40px, 8.8dvh, 130px);
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 6px 6px #0005);
+}
+.badge img {
+  position: absolute;
+  height: 100%;
+  width: auto;
+}
+[data-car="chiron"] .badge img { height: 163%; max-width: 46%; object-fit: contain }
+[data-car="gt3"] .badge img {
+  height: 215%;
+  top: -34%;
+  clip-path: inset(14% 35% 32%);
+}
+[data-car="sf90"] .badge img { height: 132% }
+[data-car="amg"] .badge img {
+  height: 200%;
+  top: -19%;
+  clip-path: inset(5% 30% 36%);
+}
+[data-car="svj"] .badge img { height: 123% }
+[data-car="765lt"] .badge img {
+  height: 270%;
+  filter: brightness(0) invert(1);
+}
+
+.viewport {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+main[aria-busy=true]:not(:has(.entering)) .wordmark::after {
+  content: "";
+  width: 100%;
+  height: 2px;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  background: var(--accent);
+}
+.wordmark { position: relative }
+@media (prefers-reduced-motion: no-preference) {
+  main[aria-busy=true] .wordmark::after { animation: loading 1s ease-in-out infinite }
+  @keyframes loading {
+    from { transform: scaleX(0); transform-origin: left }
+    48% { transform: scaleX(1); transform-origin: left }
+    52% { transform: scaleX(1); transform-origin: right }
+    to { transform: scaleX(0); transform-origin: right }
+  }
+}
+.orbit { position: relative; font-size: 13px; font-weight: 800 }
+.orbit svg { position: absolute; width: 39px; bottom: 4px }
+.orbit .restore, .orbit.turned span, .orbit.turned .rotation, .touring .orbit { display: none }
+.orbit.turned .restore { display: block; width: 24px; bottom: 10px }
+
+header, .dashboard, .arrows {
+  position: absolute;
+  left: max(var(--margin), env(safe-area-inset-left));
+  right: max(var(--margin), env(safe-area-inset-right));
+  z-index: 8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+header {
+  top: max(4dvh, env(safe-area-inset-top));
+  text-shadow: 0 1px 5px #0006;
+}
+.light header { text-shadow: none }
+header button, .arrows button, .dashboard button { pointer-events: auto }
+.wordmark { width: clamp(100px, 8.6vw, 174px) }
+nav, nav button { display: flex; align-items: center; justify-content: center }
+nav { gap: clamp(16px, 2.4vw, 48px) }
+nav button {
+  min-height: 44px;
+  min-width: 44px;
+  gap: 12px;
+  font-size: clamp(15px, 1.1vw, 21px);
+  font-weight: 700;
+}
+.view-mode svg { width: 23px }
+.view-mode:not(.expanded) path + path, .view-mode.expanded path:first-child { display: none }
+.garage-toggle svg { width: 16px }
+.arrows { top: 46%; transform: translateY(-50%) }
+.arrows button {
+  width: clamp(48px, 5vw, 90px);
+  height: clamp(60px, 12dvh, 132px);
+  display: grid;
+  place-items: center;
+  opacity: .9;
+  border-radius: 100px;
+}
+.arrows button:first-child { margin-left: -2.5vw }
+.arrows button:last-child { margin-right: -2.5vw }
+.arrows svg { width: clamp(19px, 1.65vw, 42px) }
+.dashboard {
+  bottom: max(4.5dvh, env(safe-area-inset-bottom));
+  text-shadow: 0 1px 6px #0007;
+}
+.light .dashboard { text-shadow: none }
+.identity { line-height: 1.15 }
+.make, .engine { font-size: clamp(12px, .99vw, 18px); font-weight: 600 }
+.make { display: flex; align-items: center; gap: .6em }
+.make::before {
+  content: "";
+  width: 1.7em;
+  height: 2px;
+  background: var(--accent);
+}
+h1 {
+  font-size: clamp(24px, 2.35vw, 52px);
+  font-weight: 800;
+  letter-spacing: -.05em;
+  margin: .15em 0 .24em -.04em;
+  transform-origin: left center;
+  transform: scaleX(1.09);
+}
+.engine, .specs dt { opacity: .78 }
+.specs { display: flex; gap: clamp(22px, 2.55vw, 56px) }
+.specs div { display: flex; flex-direction: column-reverse; gap: 5px }
+.specs dd {
+  font-size: clamp(21px, 1.79vw, 41px);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  white-space: nowrap;
+}
+.specs dd small {
+  font-size: .54em;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  margin-left: -.1em;
+}
+.specs dt { font-size: clamp(12px, .93vw, 18px); font-weight: 600; white-space: nowrap }
+.gate {
+  --slot: clamp(38px, 3.2vw, 64px);
+  width: calc(3 * var(--slot));
+  height: calc(var(--slot) * 1.88);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
+  pointer-events: auto;
+  touch-action: none;
+}
+.gate button {
+  position: relative;
+  font-size: clamp(11px, .87vw, 18px);
+  font-weight: 800;
+  color: inherit;
+  border-radius: 50%;
+  line-height: 1;
+}
+.gate svg {
+  position: absolute;
+  top: 25%;
+  width: 68%;
+  left: 16%;
+  height: 50%;
+  opacity: .55;
+  mask-image: linear-gradient(transparent, #000 34% 66%, transparent);
+}
+.knob {
+  position: absolute;
+  width: 18.5%;
+  aspect-ratio: 1;
+  background: var(--paper);
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  box-shadow: 0 2px 6px #0002;
+}
+.light .knob { background: var(--ink) }
+.gate .engaged { color: var(--ink); text-shadow: none }
+.light .gate .engaged { color: var(--paper) }
+.failure {
+  position: absolute;
+  left: 50%;
+  top: 10%;
+  translate: -50% 0;
+  width: max-content;
+  max-width: 90vw;
+  background: #17191c;
+  color: #fff;
+  font-size: 14px;
+  padding: 6px 20px;
+  z-index: 10;
+}
+.failure button {
+  min-height: 44px;
+  margin-left: 1em;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.unsupported :is(#stage, nav, .arrows, .dashboard), .unsupported + .stops { display: none }
+.unsupported .failure {
+  top: 50%;
+  translate: -50% -50%;
+  text-align: center;
+  background: none;
+  font-size: clamp(16px, 2vw, 23px);
+}
+.unsupported .failure button { display: block; margin: 12px auto; color: #ff9247 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .wall::before, .floor::before { will-change: transform }
+  nav svg, .arrows svg, .gate button { transition: transform .3s ease }
+  .arrows button:hover svg { transform: translateX(5px) }
+  .arrows button:first-child:hover svg { transform: translateX(-5px) }
+  .gate button:hover, nav button:hover svg { transform: scale(1.14) }
+  .gate button:active, nav button:active svg { transform: scale(.9) }
+}
+@media (max-aspect-ratio: 6/5) {
+  main { --horizon: 61%; --billboard: 84vw }
+  .arrows { top: 51% }
+  .dashboard { bottom: 4dvh; padding-bottom: max(10dvh, 85px) }
+  .gate { bottom: -1.5dvh; --slot: 43px }
+  .specs { gap: 2.5vw }
+  .specs dd { font-size: clamp(19px, 2.4vw, 30px) }
+  .sculpture { --sign-height: min(31dvh, 32vw); --gap: 4dvh }
+  .badge { height: min(8.5dvh, 11vw) }
+}
+@media (max-aspect-ratio: 4/5), (max-width: 720px) and (orientation: portrait) {
+  main {
+    --horizon: min(52%, calc(61% - 14vw));
+    --billboard: 92vw;
+    --margin: 5vw;
+  }
+  header { top: max(2.6dvh, env(safe-area-inset-top)) }
+  .wordmark { width: 94px }
+  .scene .sculpture { --sign-height: min(24dvh, 40vw); --gap: 2dvh }
+  [data-car="sf90"] .sculpture, [data-car="gt3"] .sculpture, [data-car="amg"] .sculpture, [data-car="svj"] .sculpture {
+    --sign-height: min(20dvh, 28vw);
+    --gap: 4dvh;
+  }
+  .badge { height: clamp(43px, 6dvh, 72px); bottom: calc(100% - var(--horizon) + var(--gap) + var(--sign-height) + 2.4dvh) }
+  .arrows { top: 70%; left: 5vw; right: 5vw }
+  .arrows button { height: min(10dvh, 80px) }
+  .arrows svg { width: 15px }
+  .lanes { display: none }
+  .dashboard {
+    top: 70%;
+    bottom: auto;
+    transform: translateY(-50%);
+    padding: 0;
+    justify-content: center;
+    text-align: center;
+  }
+  .make { justify-content: center }
+  .make::before { display: none }
+  h1 { font-size: min(7.25vw, 3.6dvh, 36px); transform-origin: center }
+  .engine { display: none }
+  .gate { bottom: auto; top: calc(50% + 23dvh); transform: translate(-50%,-50%); --slot: clamp(36px, 5.2dvh, 52px) }
+  .specs { position: absolute; top: calc(50% + 12dvh); transform: translateY(-50%); width: 100%; justify-content: space-between; gap: 0 }
+  .specs dd { font-size: clamp(16px, 5vw, 25px) }
+  .specs dt { font-size: clamp(10px, 2.8vw, 14px) }
+  .room { --glow: linear-gradient(to bottom, #0004, transparent 19% 46%, #06070b44 60%, #06070bc2 71%, #06070bf5) }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  main { --margin: 3.5vw }
+  .dashboard { bottom: 4dvh }
+  .make { font-size: 11px }
+  .engine { display: none }
+  h1 { font-size: 3vw }
+  header { top: max(1.4dvh, env(safe-area-inset-top)) }
+  .wordmark { width: 11vw }
+  .specs { gap: 1.7vw }
+  .specs dd { font-size: 2.2vw }
+  .specs dt { font-size: 1.48vw }
+  .specs div { gap: 2px }
+  .gate { --slot: min(5vw, 8.5dvh) }
+  .badge { height: 8dvh }
+}
+@media (max-width: 720px) {
+  nav { gap: 8px }
+  nav button { gap: 8px; font-size: 13px }
+  .garage-toggle svg { width: 14px }
+}
+@media (max-height: 530px) and (orientation: portrait) {
+  .gate { --slot: 31px }
+  .specs { top: calc(50% + 11dvh) }
+}
+@media (min-aspect-ratio: 6/5) and (max-width: 940px) and (min-height: 601px) {
+  .specs { gap: 1.65vw }
+  .specs dd { font-size: 2.25vw }
+  .specs dt { font-size: 1.36vw }
+}
