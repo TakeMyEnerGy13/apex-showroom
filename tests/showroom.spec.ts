@@ -47,7 +47,7 @@ test('arrows change the car, specs and gear together, including wraparound', asy
   await page.keyboard.press('ArrowLeft')
   await selected(page, 'Chiron Pur Sport')
   await page.getByRole('button', { name: 'Previous car' }).click()
-  await selected(page, '765LT')
+  await selected(page, '2105 VFTS')
 })
 
 test('the last selection wins during consecutive shifts', async ({ page }) => {
@@ -60,13 +60,32 @@ test('the last selection wins during consecutive shifts', async ({ page }) => {
   await expect(page.getByText('585', { exact: true })).toBeVisible()
 })
 
-test('the six-speed gate supports direct jumps without movement in reduced motion', async ({ page }) => {
+test('the seven-speed gate supports direct jumps without movement in reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
-  await page.getByRole('button', { name: /Aventador SVJ/ }).click()
-  await selected(page, 'Aventador SVJ')
-  await expect(page.getByText('770', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: /Lada 2105/ }).click()
+  await selected(page, '2105 VFTS')
+  await expect(page.getByText('160', { exact: true })).toBeVisible()
   expect(await page.evaluate(() => document.getAnimations().filter(a => a.playState === 'running').length)).toBe(0)
+})
+
+test('the seventh gear skips the empty slot and wraps between McLaren and Bugatti', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/?car=765lt')
+  await selected(page, '765LT')
+  await page.keyboard.press('ArrowRight')
+  await selected(page, '2105 VFTS')
+  const slot = (await page.getByRole('button', { name: /7\. Lada/ }).boundingBox())!
+  const x = slot.x + slot.width / 2
+  await page.mouse.move(x, slot.y + slot.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(x, slot.y + slot.height * 1.5, { steps: 4 })
+  await page.mouse.up()
+  await expect(page.locator('.gate .engaged')).toHaveText('7')
+  await page.keyboard.press('ArrowRight')
+  await selected(page, 'Chiron Pur Sport')
+  await page.keyboard.press('7')
+  await selected(page, '2105 VFTS')
 })
 
 test('a short drag cancels and swiping the wall selects the next car', async ({ page }) => {

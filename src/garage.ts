@@ -82,7 +82,12 @@ export function createGarage(current: () => number, select: (index: number) => v
     event.preventDefault()
     const index = slots.indexOf(document.activeElement as HTMLButtonElement)
     const position = index < 0 ? current() : index
-    slots[(position + delta[event.key] + slots.length) % slots.length].focus()
+    let next = position + delta[event.key]
+    if (Math.abs(delta[event.key]) === columns) {
+      const cells = Math.ceil(slots.length / columns) * columns
+      next = Math.min((next + cells) % cells, slots.length - 1)
+    }
+    slots[(next + slots.length) % slots.length].focus()
   })
   return { dialog, open, openButton }
 }

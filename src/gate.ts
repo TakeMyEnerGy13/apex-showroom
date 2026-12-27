@@ -1,11 +1,13 @@
 import { cars } from './cars'
 import { mix, range, smooth } from './motion'
 
-const column = (index: number) => (Math.floor(index / 2) * 2 + 1) / 6
+const columns = Math.ceil(cars.length / 2)
+const column = (index: number) => (Math.floor(index / 2) + .5) / columns
 const row = (index: number) => index % 2 ? .75 : .25
 
-export function createGate(select: (index: number) => void) {
+export function createGate(select: (index: number) => void, initial: number) {
   const gate = document.querySelector<HTMLElement>('.gate')!
+  gate.style.setProperty('--columns', String(columns))
   const knob = gate.querySelector<HTMLElement>('.knob')!
   const buttons = cars.map((car, index) => {
     const button = document.createElement('button')
@@ -20,8 +22,8 @@ export function createGate(select: (index: number) => void) {
     return button
   })
   let drag: { id: number, x: number, y: number, moved: boolean } | null = null
-  let selected = 0
-  let slotIndex = 0
+  let selected = initial
+  let slotIndex = initial
 
   function place(x: number, y: number) {
     knob.style.left = x * 100 + '%'
@@ -41,7 +43,8 @@ export function createGate(select: (index: number) => void) {
     const x = (event.clientX - box.left) / box.width
     const y = (event.clientY - box.top) / box.height
     if (x < 0 || x >= 1 || y < 0 || y >= 1) return -1
-    return Math.floor(x * 3) * 2 + Math.floor(y * 2)
+    const index = Math.floor(x * columns) * 2 + Math.floor(y * 2)
+    return index < cars.length ? index : -1
   }
 
   gate.addEventListener('pointerdown', event => {
@@ -70,7 +73,7 @@ export function createGate(select: (index: number) => void) {
   gate.addEventListener('lostpointercapture', event => {
     if (event.target === gate) release(event)
   })
-  point(0)
+  point(initial)
   return {
     buttons,
     mark(index: number) {

@@ -2,6 +2,13 @@
 
 Goal — an independent, full-screen 3D car showroom for desktop and mobile in a dedicated GitHub repository. The [opening sequence](https://www.youtube.com/shorts/MXitpR24-uA) sets the visual and motion targets.
 
+## GigaChat racing Zhiguli
+
+- [x] Preserve the optimized six-car build at `6b3cb32` and start a separate branch. Keep the 3D interaction, shadows, resolution and on-demand loading.
+- [x] Choose a licensed classic sedan, prepare a detailed racing version with independent wheels, a GigaChat wrap, number 07 and a new studio.
+- [x] Integrate gear seven, transitions, garage, camera stops, car data and credits.
+- [x] Verify the Lada GLB, gear selector, wraparound and desktop and mobile garage. The production build and six focused browser checks passed. The [showroom clip](docs/lada/drive.mp4) captures the 765LT transition, full orbit and tour.
+
 ## Performance pass
 
 - [x] Freeze the approved version at `f9831c9`. Verify the original production archive, preserve a source archive and work on a separate feature branch.

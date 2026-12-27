@@ -16,7 +16,8 @@ const lamps: Record<string, [number, number, number]> = {
   gt3: [.696, .70, 1.803],
   amg: [.717, .635, 1.969],
   svj: [.704, .526, 2.023],
-  '765lt': [.73, .5, 1.97]
+  '765lt': [.73, .5, 1.97],
+  lada: [.53, .574, 1.97]
 }
 
 function halo() {
@@ -41,7 +42,8 @@ function flares(chassis: Group, id: string) {
   tail.color.set(0xfc1709)
   const rear: Record<string, number[]> = {
     chiron: [.568, .66, -2.135], sf90: [.643, .858, -2.27], gt3: [.601, .737, -2.058],
-    amg: [.572, .771, -2.117], svj: [.57, .81, -2.29], '765lt': [.588, .74, -1.997]
+    amg: [.572, .771, -2.117], svj: [.57, .81, -2.29], '765lt': [.588, .74, -1.997],
+    lada: [.54, .58, -2.083]
   }
   const [tx, ty, tz] = rear[id]
   for (const side of [-1, 1]) {
@@ -66,11 +68,13 @@ function flares(chassis: Group, id: string) {
 }
 
 function finish(material: MeshStandardMaterial, id: string) {
-  const { name, color, side, vertexColors } = material
+  const { name, color, side, vertexColors, map } = material
   if (name === 'Paint' || name === 'BlackPaint') {
+    if (map) map.anisotropy = 8
     return new MeshPhysicalMaterial({
-      name, color, side, vertexColors, metalness: name === 'Paint' ? .64 : .74,
-      roughness: .266, clearcoat: 1, clearcoatRoughness: .07
+      name, color, side, vertexColors, map,
+      metalness: map ? material.metalness : name === 'Paint' ? .64 : .74,
+      roughness: .266, clearcoat: map ? .8 : 1, clearcoatRoughness: .07
     })
   }
   if (name === 'Intake' || name === 'Carbon') {
@@ -83,7 +87,7 @@ function finish(material: MeshStandardMaterial, id: string) {
   } else if (name === 'Glass') {
     material.color.set(0x0b121a)
     material.side = FrontSide
-    material.opacity = .835
+    material.opacity = id === 'lada' ? .46 : .835
     material.depthWrite = true
     material.roughness = .085
     material.metalness = .18
@@ -91,7 +95,7 @@ function finish(material: MeshStandardMaterial, id: string) {
     material.opacity = name === 'Lens' ? .16 : .43
     material.depthWrite = false
     material.forceSinglePass = true
-  } else if (name === 'Caliper') {
+  } else if (name === 'Caliper' && id !== 'lada') {
     material.color.set(id === 'chiron' ? 0xff6702 : id === 'gt3' || id === 'sf90' ? 0xffba04 : 0xe10c0b)
   } else if (name === 'Lamp' || name === 'Brake') {
     material.toneMapped = false
@@ -159,12 +163,14 @@ function packGeometry(root: Group, input: ArrayBuffer[]) {
   root.traverse(object => {
     if (!(object instanceof Mesh)) return
     const geometry: BufferGeometry = object.geometry
-    const { position, color } = geometry.attributes
+    const { position } = geometry.attributes
     if (!('isInterleavedBufferAttribute' in position)) return
     for (const attr of Object.values(geometry.attributes)) originals.add(attr.array.buffer)
     originals.add(geometry.index!.array.buffer)
     deinterleaveGeometry(geometry)
-    if (color) geometry.setAttribute('color', color.clone())
+    for (const [name, attr] of Object.entries(geometry.attributes)) {
+      if (originals.has(attr.array.buffer)) geometry.setAttribute(name, attr.clone())
+    }
     geometry.setIndex(geometry.index!.clone())
   })
   for (const buffer of originals) {

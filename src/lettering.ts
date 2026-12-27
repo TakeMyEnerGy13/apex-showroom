@@ -1,6 +1,11 @@
 import type { Car } from './cars'
 
 const glyphs: Record<string, [number, string]> = {
+  Ж: [111, 'M1 0H25L40 40H45V0H66V40H71L86 0H110L88 49L111 100H86L71 59H66V100H45V59H40L25 100H0L23 49Z'],
+  И: [72, 'M0 0H21V59L48 0H72V100H51V41L24 100H0Z'],
+  Г: [58, 'M0 0H58V20H23V100H0Z'],
+  У: [73, 'M0 0H24L38 48L49 0H73L47 82Q42 100 24 100H7V81H19Q25 81 27 74Z'],
+  Л: [76, 'M0 81H3Q10 81 11 68L14 0H76V100H54V20H34L32 71Q31 100 10 100H0Z'],
   C: [64, 'M64 39H42V30Q42 18 32 18T22 30V70Q22 82 32 82T42 70V60H64V70Q64 101 32 101T0 70V30Q0 -1 32 -1T64 30Z'],
   H: [66, 'M0 0H22V40H44V0H66V100H44V59H22V100H0Z'],
   I: [22, 'M0 0H22V100H0Z'],
@@ -84,7 +89,7 @@ export function lettering(car: Car) {
   const tokens = car.id === 'amg' ? ['bars', 'ma', 'mm', 'mg'] : car.sign.match(/911|./g)!
   const gap = car.id === 'chiron' ? 10 : 8
   const width = tokens.reduce((sum, char) => sum + (glyphs[char]?.[0] ?? 19) + gap, -gap)
-  const slant = car.id === 'amg' ? 40 : ['svj', '765lt'].includes(car.id) ? 18 : 0
+  const slant = car.id === 'amg' ? 40 : ['svj', '765lt', 'lada'].includes(car.id) ? 18 : 0
   const resolution = Math.min(7, Math.max(3, Math.ceil(window.innerWidth * window.devicePixelRatio / width)))
   const sign = document.createElement('div')
   sign.className = 'sign'

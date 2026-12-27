@@ -1,15 +1,15 @@
 import { test, expect } from '@playwright/test'
 
-test('garage presents all six cars and lets you return to a different studio', async ({ page }) => {
+test('garage presents seven cars and lets you return to a different studio', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   const open = page.getByRole('button', { name: 'Garage', exact: true })
   await open.click()
   const dialog = page.getByRole('dialog', { name: 'Garage' })
   await expect(dialog).toBeVisible()
-  await expect(dialog.getByRole('button', { name: /^Select / })).toHaveCount(6)
+  await expect(dialog.getByRole('button', { name: /^Select / })).toHaveCount(7)
   await expect(dialog.locator('canvas.viewport')).toHaveCount(1)
-  await expect(dialog.locator('.bay[aria-busy=false]')).toHaveCount(6)
+  await expect(dialog.locator('.bay[aria-busy=false]')).toHaveCount(7)
   await expect(dialog.locator('img')).toHaveCount(0)
   await expect(dialog.getByRole('button', { name: /Select Bugatti/ })).toHaveAttribute('aria-current', 'true')
   await page.keyboard.press('ArrowRight')
@@ -22,6 +22,8 @@ test('garage presents all six cars and lets you return to a different studio', a
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('911 GT3 RS')
   await open.click()
   await expect(dialog.getByRole('button', { name: /Select Porsche/ })).toHaveAttribute('aria-current', 'true')
+  await page.keyboard.press('ArrowDown')
+  await expect(dialog.getByRole('button', { name: /Select Lada/ })).toBeFocused()
   await dialog.getByRole('button', { name: 'Close garage' }).click()
   await expect(open).toBeFocused()
 })
@@ -33,10 +35,10 @@ test('the mobile garage is usable without horizontal scroll', async ({ page }) =
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeVisible()
   expect(await dialog.evaluate(element => element.scrollWidth - element.clientWidth)).toBeLessThan(2)
-  const last = dialog.getByRole('button', { name: /McLaren/ })
+  const last = dialog.getByRole('button', { name: /Lada 2105 VFTS/ })
   await expect(last).toBeInViewport({ ratio: .98 })
   await last.click()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('765LT')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('2105 VFTS')
 })
 
 test('fullscreen control reflects the actual browser state', async ({ page }) => {

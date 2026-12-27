@@ -4,11 +4,17 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#101114">
-    <meta name="description" content="Explore six performance cars in the APEX interactive showroom, from the Bugatti Chiron Pur Sport to the McLaren 765LT.">
+    <meta name="description" content="Explore seven cars in the APEX interactive 3D showroom, from the Bugatti Chiron Pur Sport to the Lada 2105 VFTS in GigaChat racing colours.">
     <title>APEX — Automotive Showroom</title>
     <link rel="icon" type="image/svg+xml" href="/mark.svg">
     <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/studios/carbon.webp" as="image" fetchpriority="high">
+    <script>
+      if (!new URLSearchParams(location.search).has('car')) {
+        const room = new Image()
+        room.fetchPriority = 'high'
+        room.src = './studios/carbon.webp'
+      }
+    </script>
     <link rel="stylesheet" href="/src/stage.css">
     <link rel="stylesheet" href="/src/garage.css">
     <link rel="stylesheet" href="/src/tour.css">
@@ -70,8 +76,8 @@
           <p class="engine"></p>
         </div>
         <div class="gate" role="group" aria-label="Select a car">
-          <svg viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" preserveAspectRatio="none">
-            <path d="M1 0v60M50 0v60M99 0v60M1 30h98"/>
+          <svg viewBox="0 0 152 60" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" preserveAspectRatio="none">
+            <path d="M1 0v60M51 0v60M101 0v60M151 0v30H1"/>
           </svg>
           <span class="knob"></span>
         </div>

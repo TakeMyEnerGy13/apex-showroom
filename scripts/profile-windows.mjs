@@ -62,7 +62,7 @@ for (const url of urls) {
       await pause(5900)
     })
     await page.locator('.garage-toggle').click()
-    await page.locator('.bay[aria-busy=false]').nth(5).waitFor()
+    await page.locator('.bay[aria-busy=false]').nth(await page.locator('.gate button').count() - 1).waitFor()
     await pause(1300)
     const garage = memory(await sample())
     const hover = await usage(async () => {

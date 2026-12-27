@@ -85,7 +85,7 @@ test('body panels clear the tread at rest and under acceleration in both directi
   const collisions = await page.evaluate(async url => {
     const { loadVehicle } = await import(url)
     const issues: string[] = []
-    for (const id of ['chiron', 'sf90', 'gt3', 'amg', 'svj', '765lt']) {
+    for (const id of ['chiron', 'sf90', 'gt3', 'amg', 'svj', '765lt', 'lada']) {
       const car: Vehicle = await loadVehicle({ id })
       const panels: Mesh[] = []
       car.root.getObjectByName('Chassis')!.traverse(object => {

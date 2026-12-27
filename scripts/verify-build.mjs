@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { Box3, Matrix3, Raycaster, Vector3 } from 'three'
+import { Box3, Matrix3, Raycaster, Texture, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import { chromium, devices, expect } from '@playwright/test'
 import { preview } from 'vite'
 
-const models = ['chiron', 'sf90', 'gt3', 'amg', 'svj', '765lt']
+const models = ['chiron', 'sf90', 'gt3', 'amg', 'svj', '765lt', 'lada']
 const ready = page => expect(page.locator('main')).toHaveAttribute('aria-busy', 'false', { timeout: 20000 })
 
 function measurePanels(mesh) {
@@ -48,11 +48,12 @@ function verifyAMGDoors(panels) {
   console.log('AMG door peak normal change over 2 cm:', peak.toFixed(3), 'degrees')
 }
 
-async function verifyModels() {
+async function verifyModels(ids) {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
+  loader.register(() => ({ name: 'EXT_texture_webp', loadTexture: async () => new Texture() }))
   const credits = await readFile('dist/credits.html', 'utf8')
   let total = 0
-  for (const id of models) {
+  for (const id of ids) {
     const file = await readFile('dist/models/' + id + '.glb')
     total += file.length
     const { scene, asset } = await loader.parseAsync(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength), '')
@@ -60,7 +61,8 @@ async function verifyModels() {
     if (asset.extras.interior) assert(credits.includes(asset.extras.interior.source), id + ' is missing its interior credit')
     const bounds = new Box3().setFromObject(scene, true)
     const { x, y, z } = bounds.getSize(new Vector3())
-    assert(x > 1.8 && x < 2.45 && y > 1 && y < 1.5 && z > 4.4 && z < 5.1, id + ' dimensions')
+    const lengthOK = id === 'lada' ? z > 4.1 && z < 4.3 : z > 4.4 && z < 5.1
+    assert(x > 1.8 && x < 2.45 && y > 1 && y < 1.5 && lengthOK, id + ' dimensions')
     assert(Math.abs(bounds.min.y) < .003, id + ' floor')
     const finishes = new Set()
     const body = []
@@ -139,7 +141,10 @@ async function checkTouch(browser, url) {
   await phone.close()
 }
 
-await verifyModels()
+const model = process.argv[2]
+if (model) assert(models.includes(model), 'Unknown model ' + model)
+await verifyModels(model ? [model] : models)
+if (model) process.exit(0)
 
 const server = await preview({
   base: '/apex-showroom/',
@@ -169,7 +174,7 @@ try {
   await page.goto(url)
   await ready(page)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Chiron Pur Sport')
-  for (let gear = 1; gear <= 6; gear++) {
+  for (let gear = 1; gear <= models.length; gear++) {
     await page.keyboard.press(String(gear))
     await ready(page)
     await expect(page.getByRole('button', { name: new RegExp('^' + gear + '\\.'), pressed: true })).toBeVisible()
@@ -182,7 +187,7 @@ try {
   const garageImage = page.waitForResponse(response => response.url().endsWith('/studios/pit.webp'))
   await page.getByRole('button', { name: 'Garage', exact: true }).click()
   await garageImage
-  await expect(page.locator('.bay[aria-busy=false]')).toHaveCount(6, { timeout: 20000 })
+  await expect(page.locator('.bay[aria-busy=false]')).toHaveCount(models.length, { timeout: 20000 })
   await expect(page.locator('dialog canvas.viewport')).toHaveCount(1)
   assert.equal(await page.locator('.credits').evaluate(link => link.href), url + 'credits.html')
   await page.evaluate(() => document.fonts.ready)
@@ -190,11 +195,11 @@ try {
   assert.deepEqual(errors, [])
   assert.deepEqual(geometry, new Set(models.map(id => url + 'models/' + id + '.glb')))
   assert.equal(count('cars') + count('rear'), 0)
-  assert.equal(count('studios'), 7)
-  assert.equal(count('badges'), 6)
+  assert.equal(count('studios'), models.length + 1)
+  assert.equal(count('badges'), models.length)
   await checkTouch(browser, url)
   console.log('Touch orbit, gear drag and tap passed on an emulated Pixel 7.')
-  console.log('Production check passed at', url, 'with six moving models, six badges and seven studio backgrounds.')
+  console.log('Production check passed at', url, 'with', models.length, 'moving models and matching artwork.')
 } finally {
   await browser?.close()
   await server.close()
