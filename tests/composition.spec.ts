@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
+import type { Mesh } from 'three'
 import type { Vehicle } from '../src/vehicle'
 import { keepFrames, ready, silhouette } from './render'
 
@@ -76,6 +77,49 @@ test('the car rolls and steers under power while the caliper stays fixed to its 
   expect(moving.radius).toBe(parked.radius)
   expect(moving.caliper).toBe(parked.caliper)
   expect(moving.roll * moving.radius / moving.distance).toBeCloseTo(1, 1)
+})
+
+test('body panels clear the tread at rest and under acceleration in both directions', async ({ page }) => {
+  const script = page.waitForRequest(request => new URL(request.url()).pathname === '/src/vehicle.ts')
+  await pauseShowroom(page)
+  const collisions = await page.evaluate(async url => {
+    const { loadVehicle } = await import(url)
+    const issues: string[] = []
+    for (const id of ['chiron', 'sf90', 'gt3', 'amg', 'svj', '765lt']) {
+      const car: Vehicle = await loadVehicle({ id })
+      const panels: Mesh[] = []
+      car.root.getObjectByName('Chassis')!.traverse(object => {
+        const mesh = object as Mesh
+        if (mesh.isMesh && !Array.isArray(mesh.material) && ['Paint', 'BlackPaint', 'Carbon'].includes(mesh.material.name)) panels.push(mesh)
+      })
+      const point = car.root.position.clone()
+      for (const [tilt, steer] of [[0, 0], [.025, -.12], [-.025, -.12], [0, -.14]]) {
+        car.pose(0, steer, tilt, -.043 * steer)
+        car.root.updateMatrixWorld(true)
+        for (const key of ['FL', 'FR', 'RL', 'RR']) {
+          const hub = car.root.getObjectByName('Hub' + key)!
+          const tyre = hub.getObjectByName('Wheel' + key)!.getObjectByProperty('material', car.materials.get('Tyre')) as Mesh
+          const inverse = hub.matrixWorld.clone().invert()
+          tyre.geometry.computeBoundingBox()
+          const box = tyre.geometry.boundingBox!.clone().applyMatrix4(inverse.clone().multiply(tyre.matrixWorld))
+          const width = (box.max.x - box.min.x) / 2 - .018
+          const radius = hub.position.y - .005
+          const pierces = panels.some(panel => {
+            const transform = inverse.clone().multiply(panel.matrixWorld)
+            const positions = panel.geometry.attributes.position
+            for (let i = 0; i < positions.count; i++) {
+              point.fromBufferAttribute(positions, i).applyMatrix4(transform)
+              if (Math.abs(point.x) < width && point.y ** 2 + point.z ** 2 < radius ** 2) return true
+            }
+            return false
+          })
+          if (pierces) issues.push(id + ' ' + key + ' at tilt ' + tilt)
+        }
+      }
+    }
+    return issues
+  }, (await script).url())
+  expect(collisions).toEqual([])
 })
 
 test('the studio changes before the new letters rise from the floor', async ({ page }) => {

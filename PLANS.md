@@ -2,7 +2,22 @@
 
 Goal — an independent, full-screen 3D car showroom for desktop and mobile in a dedicated GitHub repository. The [opening sequence](https://www.youtube.com/shorts/MXitpR24-uA) sets the visual and motion targets.
 
-## Real-time 3D revision
+## Surface quality revision
+
+- [x] Reproduce the broken highlights on the blue AMG GT R. Compare the paint meshes, normals, reflections and silhouette of all six cars at matching angles.
+- [x] Select or rebuild a detailed, licensed AMG with smooth panels, clean arches, lights, grille, trim and rolling wheels. Guard the body mesh quality independently of wheel detail.
+- [x] Refine the other five bodies, materials and lighting where the comparisons reveal defects. Inspect orbits, close-ups, shifts and moving reflections.
+- [x] Verify desktop and mobile layouts, production assets, automated tests and frame timings. Capture the updated walkthrough and comparison for the feature branch and PR #1.
+
+The [AMG comparison](docs/amg-before-after.webp) uses the same camera at 1540 × 900. At `b11a80e`, 54.7% of the paint area was on triangles spanning more than 20 cm. The 2,048 triangles in the paint material were masked by the overall count including the four wheels. The new Mercedes has 145,852 paint triangles. On three strips across the visible door, the peak change in surface normal over 2 cm fell from 1.00° to 0.28°. The production check covers both doors.
+
+The other five cars have refined surface normals, wheel assemblies and trim. Close-ups revealed clearance issues on the Bugatti fenders and Mercedes splitter. The revised arches, axle positions and suspension travel were checked against the tyres. The 390 × 844 orbit check sampled every three degrees. The tightest horizontal margin was 10 CSS pixels. The six [production models](docs/artwork.md) total 14,757,476 bytes.
+
+In Chrome on a Radeon RX 7800 XT at 1440 × 900, two cycles through the cars averaged 60 animation callbacks per second with cached assets. The garage opening averaged 59. After the first cycle, the renderer held 394 geometries, seven textures and 32 programs. The second cycle ended with the same counts. These measurements are specific to the test machine.
+
+The 84 Playwright cases passed across Chromium, Firefox and WebKit. All 28 also passed in installed Chrome. Production verification covers all six assets and emulated Pixel 7 touch controls. The 43-second [walkthrough](docs/demo.mp4) starts with the Mercedes orbit and wheel close-up, then shows the car changes, tunnel and garage.
+
+## Real-time 3D revision at `b11a80e`
 
 The previous build at `be4f7af` used photographic car cutouts and does not meet the depth and motion brief. The approved renderer is Three.js. Keep the six-position selector, direct switching, scrolling tour and garage.
 
@@ -21,7 +36,7 @@ The review branch is `feature/cinematic-showroom` in [PR #1](https://github.com/
 
 One car at rest and at most two during a shift. Use metres, Y up, floor at Y = 0. Keep wheel centres on the axles, tyres tangent to the floor, glass and clearcoat distinct. Direct lighting and reflections should travel over the curved body with the camera. The front three-quarter view should retain the reference framing while a drag should expose the sides, roof, rear and unseen half of the vehicle. Use the existing colour and typography study below. Check the motion on the host GPU at 1440 × 900 and on narrow viewports.
 
-### Browser observations
+### Browser observations at `b11a80e`
 
 The test run passed all 81 Playwright cases across Chromium, Firefox and WebKit and the same 27 cases in installed Chrome. Production checks passed in both Chromium and Chrome under the `/apex-showroom/` path.
 

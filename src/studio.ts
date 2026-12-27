@@ -56,7 +56,7 @@ export function createStudio(canvas: HTMLCanvasElement, context: WebGL2Rendering
   function resize() {
     const width = canvas.clientWidth
     const height = canvas.clientHeight
-    const ratio = Math.min(devicePixelRatio, 2, 2560 / Math.max(width, height))
+    const ratio = Math.min(Math.max(1.5, devicePixelRatio), 2, 3200 / Math.max(width, height))
     renderer.setPixelRatio(ratio)
     renderer.setSize(width, height, false)
     floor.resize(canvas.width, canvas.height)

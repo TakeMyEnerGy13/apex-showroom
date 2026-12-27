@@ -12,7 +12,7 @@ const lamps: Record<string, [number, number, number]> = {
   chiron: [.625, .574, 1.839],
   sf90: [.712, .597, 1.92],
   gt3: [.696, .70, 1.803],
-  amg: [.67, .602, 1.963],
+  amg: [.717, .635, 1.969],
   svj: [.704, .526, 2.023],
   '765lt': [.73, .5, 1.97]
 }
@@ -39,7 +39,7 @@ function flares(chassis: Group, id: string) {
   tail.color.set(0xfc1709)
   const rear: Record<string, number[]> = {
     chiron: [.568, .66, -2.135], sf90: [.643, .858, -2.27], gt3: [.601, .737, -2.058],
-    amg: [.582, .77, -2.091], svj: [.57, .81, -2.29], '765lt': [.588, .74, -1.997]
+    amg: [.572, .771, -2.117], svj: [.57, .81, -2.29], '765lt': [.588, .74, -1.997]
   }
   const [tx, ty, tz] = rear[id]
   for (const side of [-1, 1]) {
@@ -62,11 +62,11 @@ function flares(chassis: Group, id: string) {
 }
 
 function finish(material: MeshStandardMaterial, id: string) {
-  const { name, color, side } = material
+  const { name, color, side, vertexColors } = material
   if (name === 'Paint' || name === 'BlackPaint') {
     return new MeshPhysicalMaterial({
-      name, color, side, metalness: name === 'Paint' ? .48 : .65,
-      roughness: .23, clearcoat: 1, clearcoatRoughness: .085
+      name, color, side, vertexColors, metalness: name === 'Paint' ? .64 : .74,
+      roughness: .266, clearcoat: 1, clearcoatRoughness: .07
     })
   }
   if (name === 'Intake' || name === 'Carbon') {
@@ -75,14 +75,14 @@ function finish(material: MeshStandardMaterial, id: string) {
     material.metalness = .78
     detail(material)
   } else if (name === 'Forged') {
-    material.color.set(id === 'sf90' || id === 'amg' ? 0x6a6d74 : 0x40434a)
+    material.color.set(id === 'sf90' ? 0x67696e : 0x393e47)
   } else if (name === 'Glass') {
     material.color.set(0x0b121a)
     material.side = FrontSide
-    material.opacity = .81
+    material.opacity = .835
     material.depthWrite = true
-    material.roughness = .098
-    material.metalness = .24
+    material.roughness = .085
+    material.metalness = .18
   } else if (name === 'Lens' || name === 'RedLens') {
     material.opacity = name === 'Lens' ? .16 : .43
     material.depthWrite = false
@@ -122,13 +122,12 @@ function prepare(root: Group, car: Car) {
   const rear = wheels[3].hub.position
   return {
     root, front, rear, car, materials,
-    pose(distance: number, steering: number, pitch: number, roll: number, straight = false) {
+    pose(distance: number, steering: number, tilt: number, roll: number, straight = false) {
       root.position.z = distance
       const slope = straight ? 0 : distance * .041
       root.position.x = -.5 * distance * slope
       root.rotation.y = -Math.atan(slope)
-      chassis.rotation.set(pitch, 0, roll)
-      chassis.position.y = -Math.abs(pitch) * .32
+      chassis.rotation.set(tilt * .68, 0, roll)
       for (const { hub, rim, radius, front } of wheels) {
         if (front) hub.rotation.y = steering
         const path = distance * (1 + slope * slope / 6) - hub.position.x * root.rotation.y

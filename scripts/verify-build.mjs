@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { Box3, Vector3 } from 'three'
+import { Box3, Matrix3, Raycaster, Vector3 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import { chromium, devices, expect } from '@playwright/test'
@@ -8,6 +8,45 @@ import { preview } from 'vite'
 
 const models = ['chiron', 'sf90', 'gt3', 'amg', 'svj', '765lt']
 const ready = page => expect(page.locator('main')).toHaveAttribute('aria-busy', 'false', { timeout: 20000 })
+
+function measurePanels(mesh) {
+  const { index, attributes } = mesh.geometry
+  const a = new Vector3(), b = new Vector3(), c = new Vector3()
+  let area = 0
+  let coarse = 0
+  for (let i = 0; i < index.count; i += 3) {
+    a.fromBufferAttribute(attributes.position, index.getX(i)).applyMatrix4(mesh.matrixWorld)
+    b.fromBufferAttribute(attributes.position, index.getX(i + 1)).applyMatrix4(mesh.matrixWorld)
+    c.fromBufferAttribute(attributes.position, index.getX(i + 2)).applyMatrix4(mesh.matrixWorld)
+    const longest = Math.max(a.distanceTo(b), b.distanceTo(c), c.distanceTo(a))
+    const face = b.sub(a).cross(c.sub(a)).length() / 2
+    area += face
+    if (longest > .2) coarse += face
+  }
+  return { area, coarse }
+}
+
+function verifyAMGDoors(panels) {
+  const ray = new Raycaster()
+  const matrix = new Matrix3()
+  let peak = 0
+  for (const side of [-1, 1]) {
+    ray.ray.direction.set(-side, 0, 0)
+    for (const height of [.61, .65, .68]) {
+      let previous
+      for (let cm = -62; cm <= 28; cm += 2) {
+        ray.ray.origin.set(side * 2, height, cm / 100)
+        const [hit] = ray.intersectObjects(panels, false)
+        assert(hit?.normal && hit.distance < 1.35, 'AMG missing door surface')
+        const normal = hit.normal.applyNormalMatrix(matrix.getNormalMatrix(hit.object.matrixWorld))
+        if (previous) peak = Math.max(peak, normal.angleTo(previous) * 180 / Math.PI)
+        previous = normal
+      }
+    }
+  }
+  assert(peak < .45, 'AMG door normal jumps by ' + peak.toFixed(3) + ' degrees in 2 cm')
+  console.log('AMG door peak normal change over 2 cm:', peak.toFixed(3), 'degrees')
+}
 
 async function verifyModels() {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
@@ -18,21 +57,37 @@ async function verifyModels() {
     total += file.length
     const { scene, asset } = await loader.parseAsync(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength), '')
     assert(credits.includes(asset.extras.source), id + ' is missing its credit')
+    if (asset.extras.interior) assert(credits.includes(asset.extras.interior.source), id + ' is missing its interior credit')
     const bounds = new Box3().setFromObject(scene, true)
     const { x, y, z } = bounds.getSize(new Vector3())
     assert(x > 1.8 && x < 2.45 && y > 1 && y < 1.5 && z > 4.4 && z < 5.1, id + ' dimensions')
     assert(Math.abs(bounds.min.y) < .003, id + ' floor')
     const finishes = new Set()
+    const body = []
     let triangles = 0
+    let paint = 0
+    let area = 0
+    let coarse = 0
     scene.traverse(mesh => {
       if (!mesh.isMesh) return
       finishes.add(mesh.material.name)
       triangles += mesh.geometry.index.count / 3
+      if (mesh.material.name === 'Paint') {
+        body.push(mesh)
+        const panels = measurePanels(mesh)
+        paint += mesh.geometry.index.count / 3
+        area += panels.area
+        coarse += panels.coarse
+      }
     })
     for (const material of ['Paint', 'Glass', 'Lamp', 'Brake', 'Tyre', 'Forged', 'Caliper']) {
       assert(finishes.has(material), id + ' missing ' + material)
     }
     assert(triangles > 80000, id + ' missing geometry')
+    assert(coarse / area < .05, id + ' has ' + (100 * coarse / area).toFixed(1) + '% of paint on faces spanning over 20 cm')
+    assert(paint > 50000, id + ' has only ' + paint + ' painted triangles')
+    if (id === 'amg') verifyAMGDoors(body)
+    assert(body.every(mesh => mesh.material.vertexColors), id + ' is missing local occlusion')
     for (const key of ['FL', 'FR', 'RL', 'RR']) {
       const axle = scene.getObjectByName('Hub' + key)
       const wheel = axle.getObjectByName('Wheel' + key)
@@ -46,7 +101,7 @@ async function verifyModels() {
       assert(Math.abs(new Box3().setFromObject(wheel, true).min.y) < .002, id + key + ' rolling contact')
       assert(brake.equals(new Box3().setFromObject(caliper, true)), id + key + ' brake moved')
     }
-    console.log(id, triangles + ' triangles', finishes.size + ' finishes')
+    console.log(id, triangles + ' triangles', paint + ' painted', (100 * coarse / area).toFixed(2) + '% coarse paint', finishes.size + ' finishes')
   }
   console.log(total + ' bytes of locally hosted car geometry')
 }
