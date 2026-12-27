@@ -7,8 +7,10 @@ Goal — an independent, full-screen car showroom for desktop and mobile in a de
 - [x] Produce local artwork, check model specifications and prepare optimized assets.
 - [x] Build the scene transitions, navigation and model exploration.
 - [x] Check the three tour stops and improve frame times by drawing the lettering texture and shadows once.
-- [ ] Test motion, keyboard, touch, loading, reduced motion and responsive layouts in a browser. Refine against the reference.
-- [ ] Run type and behavior checks, verify the diff, commit, push and open a PR without merging or deploying.
+- [x] Test motion, keyboard, touch, loading, reduced motion and responsive layouts in a browser. Refine against the reference.
+- [x] Check TypeScript, the production build under a subdirectory and all 63 Playwright cases across Chromium, Firefox and WebKit.
+- [x] Record the six cars, camera stops and garage in a [24-second walkthrough](docs/demo.mp4).
+- [x] Check the diff, push the feature branch and open [PR #1](https://github.com/TakeMyEnerGy13/apex-showroom/pull/1) for review. Leave merging and deployment to the owner.
 
 ## Art direction
 
