@@ -12,7 +12,7 @@ import { batchWheels } from './wheels'
 
 const lamps: Record<string, [number, number, number]> = {
   chiron: [.625, .574, 1.839],
-  sf90: [.712, .597, 1.92],
+  sf90: [.715, .568, 1.923],
   gt3: [.696, .70, 1.803],
   amg: [.717, .635, 1.969],
   svj: [.704, .526, 2.023],
@@ -41,7 +41,7 @@ function flares(chassis: Group, id: string) {
   const tail = bloom.clone()
   tail.color.set(0xfc1709)
   const rear: Record<string, number[]> = {
-    chiron: [.568, .66, -2.135], sf90: [.643, .858, -2.27], gt3: [.601, .737, -2.058],
+    chiron: [.568, .66, -2.135], sf90: [.665, .812, -2.223], gt3: [.601, .737, -2.058],
     amg: [.572, .771, -2.117], svj: [.57, .81, -2.29], '765lt': [.588, .74, -1.997],
     lada: [.54, .58, -2.083]
   }
@@ -85,14 +85,16 @@ function finish(material: MeshStandardMaterial, id: string) {
   } else if (name === 'Forged') {
     material.color.set(id === 'sf90' ? 0x67696e : 0x393e47)
   } else if (name === 'Glass') {
-    material.color.set(0x0b121a)
-    material.side = FrontSide
-    material.opacity = id === 'lada' ? .46 : .835
     material.depthWrite = true
-    material.roughness = .085
-    material.metalness = .18
+    if (id !== 'sf90') {
+      material.color.set(0x0b121a)
+      material.side = FrontSide
+      material.opacity = id === 'lada' ? .46 : .835
+      material.roughness = .085
+      material.metalness = .18
+    }
   } else if (name === 'Lens' || name === 'RedLens') {
-    material.opacity = name === 'Lens' ? .16 : .43
+    if (id !== 'sf90') material.opacity = name === 'Lens' ? .16 : .43
     material.depthWrite = false
     material.forceSinglePass = true
   } else if (name === 'Caliper' && id !== 'lada') {
