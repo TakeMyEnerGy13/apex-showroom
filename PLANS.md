@@ -2,6 +2,12 @@
 
 Goal — an independent, full-screen 3D car showroom for desktop and mobile in a dedicated GitHub repository. The [opening sequence](https://www.youtube.com/shorts/MXitpR24-uA) sets the visual and motion targets.
 
+## Ferrari SF90 surface refit
+
+- [x] Reproduce the glass and body defects at matched angles and isolate their cause in the source meshes or materials.
+- [x] Repair the glazing, intake surrounds, wheel arches and rear corners of the SF90. Retain the independent running gear and the other six cars.
+- [x] Check the compressed Ferrari in the showroom and the focused geometry test. Prepare matched views for GitHub review.
+
 ## Open on car 07 and publish to ChatGPT Sites
 
 - [x] Enter through the Lada studio by default and keep the original gear order and direct links.

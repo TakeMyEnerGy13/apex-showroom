@@ -26,6 +26,45 @@ function measurePanels(mesh) {
   return { area, coarse }
 }
 
+function verifySF90Glass(scene) {
+  const coverage = { windscreen: 0, left: 0, right: 0 }
+  let distorted = 0
+  const a = new Vector3(), b = new Vector3(), c = new Vector3()
+  const normal = new Vector3(), face = new Vector3()
+  const minAlignment = Math.cos(12 * Math.PI / 180)
+  scene.traverse(mesh => {
+    if (!mesh.isMesh || mesh.material.name !== 'Glass') return
+    const { index, attributes } = mesh.geometry
+    const matrix = new Matrix3().getNormalMatrix(mesh.matrixWorld)
+    for (let i = 0; i < index.count; i += 3) {
+      a.fromBufferAttribute(attributes.position, index.getX(i)).applyMatrix4(mesh.matrixWorld)
+      b.fromBufferAttribute(attributes.position, index.getX(i + 1)).applyMatrix4(mesh.matrixWorld)
+      c.fromBufferAttribute(attributes.position, index.getX(i + 2)).applyMatrix4(mesh.matrixWorld)
+      const x = (a.x + b.x + c.x) / 3
+      const z = (a.z + b.z + c.z) / 3
+      face.crossVectors(b.sub(a), c.sub(a))
+      const area = face.length() / 2
+      if (area < .00001) continue
+      face.normalize()
+      if (Math.abs(x) < .5 && z > .3 && face.y > .65) coverage.windscreen += area
+      if (Math.abs(x) > .54 && Math.abs(z) < .35 && Math.sign(x) * face.x > .55) {
+        coverage[x > 0 ? 'left' : 'right'] += area
+      }
+      for (let k = i; k < i + 3; k++) {
+        normal.fromBufferAttribute(attributes.normal, index.getX(k)).applyNormalMatrix(matrix)
+        if (normal.dot(face) < minAlignment) {
+          distorted += area
+          break
+        }
+      }
+    }
+  })
+  assert(coverage.windscreen > .55 && coverage.left > .15 && coverage.right > .15, 'SF90 missing windscreen or side glass')
+  const distortedCm2 = distorted * 10000
+  assert(distortedCm2 < 5, 'SF90 glazing with bent normals over ' + distortedCm2.toFixed(1) + ' cm²')
+  console.log('SF90 glass with normal deviations above 12°:', distortedCm2.toFixed(1), 'cm²')
+}
+
 function verifyAMGDoors(panels) {
   const ray = new Raycaster()
   const matrix = new Matrix3()
@@ -89,6 +128,7 @@ async function verifyModels(ids) {
     assert(coarse / area < .05, id + ' has ' + (100 * coarse / area).toFixed(1) + '% of paint on faces spanning over 20 cm')
     assert(paint > 50000, id + ' has only ' + paint + ' painted triangles')
     if (id === 'amg') verifyAMGDoors(body)
+    if (id === 'sf90') verifySF90Glass(scene)
     assert(body.every(mesh => mesh.material.vertexColors), id + ' is missing local occlusion')
     for (const key of ['FL', 'FR', 'RL', 'RR']) {
       const axle = scene.getObjectByName('Hub' + key)
