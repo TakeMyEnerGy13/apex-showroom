@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#101114">
+    <meta name="description" content="Start with the GigaChat Racing Lada 2105 VFTS in the APEX 3D showroom. Explore seven cars with a full orbit, close-ups and individual studios.">
+    <title>APEX — Automotive Showroom</title>
+    <link rel="icon" type="image/svg+xml" href="./mark.svg">
+    <link rel="preload" href="./fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+      if (!new URLSearchParams(location.search).has('car')) {
+        const room = new Image()
+        room.fetchPriority = 'high'
+        room.src = './studios/box07.webp'
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/index-YyzA7NAP.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-core-1qyS3xJ2.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-webgl-DuhfLfct.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-BAyKnVs0.css">
+  </head>
+  <body>
+    <main aria-label="APEX showroom" aria-roledescription="carousel" aria-busy="true">
+      <div id="stage">
+        <canvas class="viewport" role="img" aria-label="3D showroom"></canvas>
+      </div>
+      <header>
+        <div class="wordmark" aria-label="Apex">
+          <svg viewBox="0 0 160 28" fill="currentColor" aria-hidden="true">
+            <path d="M0 27 19 1h9L10 27zm14 0L32 1l17 26H38l-6-10-7 10z"/>
+            <path d="M51 27V1h25c15 0 15 18 0 18H60v8zm9-15h14c5 0 5-5 0-5H60z" fill-rule="evenodd"/>
+            <path d="M91 1h30l-5 6H91zm0 10h25v6h-16v4h17l5 6H91zm30-10h12l8 8 8-8h11l-13 13 13 13h-12l-8-8-8 8h-11l13-13z"/>
+          </svg>
+        </div>
+        <nav aria-label="Showroom controls">
+          <button type="button" class="orbit" aria-label="Rotate car" title="Drag the car to orbit or click to rotate">
+            <span>360°</span>
+            <svg class="rotation" viewBox="0 0 42 13" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M5 2C-4 5 4 10 21 10s25-5 16-8M17 7l5 3-5 2"/>
+            </svg>
+            <svg class="restore" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/>
+            </svg>
+          </button>
+          <button type="button" class="view-mode" aria-label="Enter fullscreen" title="Enter fullscreen" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/>
+              <path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/>
+            </svg>
+          </button>
+          <button type="button" class="garage-toggle" aria-haspopup="dialog">
+            <svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M1 1h6v6H1zm10 0h6v6h-6zM1 11h6v6H1zm10 0h6v6h-6z"/></svg>
+            Garage
+          </button>
+        </nav>
+      </header>
+      <div class="arrows">
+        <button type="button" aria-label="Previous car">
+          <svg viewBox="0 0 26 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 4 24l18 22"/></svg>
+        </button>
+        <button type="button" aria-label="Next car">
+          <svg viewBox="0 0 26 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 2l18 22L4 46"/></svg>
+        </button>
+      </div>
+      <div class="dashboard">
+        <div class="identity" aria-live="polite" aria-atomic="true">
+          <div class="overline">
+            <div class="make"></div>
+            <button type="button" class="explore" aria-label="Explore car">
+              Explore
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 1v13m-5-5 5 5 5-5"/></svg>
+            </button>
+          </div>
+          <h1></h1>
+          <p class="engine"></p>
+        </div>
+        <div class="gate" role="group" aria-label="Select a car">
+          <svg viewBox="0 0 152 60" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" preserveAspectRatio="none">
+            <path d="M1 0v60M51 0v60M101 0v60M151 0v30H1"/>
+          </svg>
+          <span class="knob"></span>
+        </div>
+        <dl class="specs">
+          <div><dt>Power</dt><dd><span></span> <small>PS</small></dd></div>
+          <div><dt>0–100 km/h</dt><dd><span></span> <small>s</small></dd></div>
+          <div><dt>Top speed</dt><dd><span></span> <small>km/h</small></dd></div>
+          <div><dt>Torque</dt><dd><span></span> <small>Nm</small></dd></div>
+        </dl>
+      </div>
+      <section class="tour" aria-label="Car tour" hidden>
+        <div class="vignette"></div>
+        <div class="copy" aria-live="polite" aria-atomic="true">
+          <div class="caption"></div>
+          <h2></h2>
+          <p></p>
+          <div class="metric"><strong></strong><span></span></div>
+        </div>
+        <div class="tour-rail">
+          <button type="button" class="leave">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M10 18V2M4 8l6-6 6 6"/></svg>
+            Back to showroom
+          </button>
+          <button type="button" class="advance" aria-label="Next view">
+            <span>Next view</span>
+            <svg viewBox="0 0 68 68" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="34" cy="34" r="31" opacity=".25"/>
+              <circle class="progress" cx="34" cy="34" r="31" pathLength="3" stroke-dasharray="3" transform="rotate(-90 34 34)"/>
+              <path d="M34 24v20m-7-7 7 7 7-7" stroke-width="2"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+      <noscript>Enable JavaScript to enter the APEX showroom.</noscript>
+      <div class="failure" role="alert" hidden>
+        <span></span>
+        <button type="button">Retry</button>
+      </div>
+    </main>
+    <div class="stops" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+    <dialog aria-labelledby="garage-title" class="garage">
+      <div class="garage-bar">
+        <h2 id="garage-title">Garage</h2>
+        <a class="credits" href="./credits.html" target="_blank" rel="noopener">3D credits ↗</a>
+        <button type="button" aria-label="Close garage">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3l18 18M3 21 21 3"/></svg>
+        </button>
+      </div>
+      <div class="bays"></div>
+    </dialog>
+  </body>
+</html>
